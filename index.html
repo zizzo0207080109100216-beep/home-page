@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小野塚健一郎 — AED普及活動サイト</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&family=M+PLUS+Rounded+1c:wght@700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D85A30;--red2:#F0997B;--red-bg:#FAECE7;
+  --teal:#1D9E75;--teal2:#5DCAA5;--teal-bg:#E1F5EE;
+  --navy:#0C447C;--navy-bg:#E6F1FB;
+  --amber:#BA7517;--amber-bg:#FAEEDA;
+  --purple:#534AB7;--purple-bg:#EEEDFE;
+  --dark:#1a1a18;--gray:#888780;--gray-light:#F1EFE8;--border:rgba(0,0,0,.09);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--dark);background:#fff;font-size:15px;line-height:1.7}
+
+/* ─── NAV ─── */
+nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:58px}
+.logo{font-family:'M PLUS Rounded 1c',sans-serif;font-size:17px;font-weight:800;color:var(--red);cursor:pointer}
+.logo span{color:var(--teal)}
+.nav-links{display:flex;gap:1.8rem}
+.nav-links a{font-size:13px;color:var(--gray);text-decoration:none;transition:color .18s;cursor:pointer}
+.nav-links a:hover{color:var(--red)}
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.nav-ham span{display:block;width:22px;height:2px;background:var(--dark);border-radius:2px;transition:all .2s}
+#mobmenu{display:none;position:fixed;inset:58px 0 0;background:#fff;z-index:190;padding:2rem;flex-direction:column;gap:1.2rem}
+#mobmenu a{font-size:18px;color:var(--dark);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:1rem;cursor:pointer}
+@media(max-width:680px){.nav-links{display:none}.nav-ham{display:flex}}
+
+/* ─── HERO ─── */
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 1.5rem 5rem;position:relative;overflow:hidden;background:linear-gradient(155deg,#fff 55%,var(--teal-bg) 100%)}
+.pulse-ring{position:absolute;border-radius:50%;border:1.5px solid var(--red2);animation:pulseRing 3s ease-in-out infinite;pointer-events:none}
+.pulse-ring:nth-child(1){width:500px;height:500px;opacity:.12}
+.pulse-ring:nth-child(2){width:720px;height:720px;opacity:.07;animation-delay:1.1s}
+.pulse-ring:nth-child(3){width:940px;height:940px;opacity:.04;animation-delay:2.2s}
+@keyframes pulseRing{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.hero-inner{position:relative;z-index:1;max-width:640px}
+.hero-badge{display:inline-block;background:var(--red-bg);color:var(--red);font-size:12px;font-weight:700;padding:4px 14px;border-radius:99px;letter-spacing:.06em;margin-bottom:1.4rem}
+.hero h1{font-family:'Noto Serif JP',serif;font-size:clamp(30px,5.5vw,54px);font-weight:700;line-height:1.3;margin-bottom:1.2rem}
+.hero h1 em{color:var(--red);font-style:normal}
+.hero p{font-size:16px;color:var(--gray);max-width:460px;margin:0 auto 2.2rem}
+.heart{font-size:52px;margin-bottom:1rem;display:inline-block;animation:hb 1.8s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.1)}}
+.btn-row{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-r{background:var(--red);color:#fff;border:none;padding:13px 30px;border-radius:99px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 18px rgba(216,90,48,.28)}
+.btn-r:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(216,90,48,.38)}
+.btn-o{background:transparent;color:var(--teal);border:2px solid var(--teal);padding:13px 30px;border-radius:99px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.btn-o:hover{background:var(--teal-bg)}
+
+/* ─── SECTIONS ─── */
+section{padding:5rem 1.5rem}
+.wrap{max-width:980px;margin:0 auto}
+.slabel{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--red);text-transform:uppercase;margin-bottom:.4rem}
+.stitle{font-family:'Noto Serif JP',serif;font-size:clamp(22px,3.5vw,34px);font-weight:700;margin-bottom:.8rem}
+.sdesc{color:var(--gray);font-size:15px;max-width:560px;margin-bottom:2.5rem}
+
+/* ─── ABOUT ─── */
+.about{background:var(--gray-light)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.about-text p{font-size:15px;color:#444;line-height:1.85;margin-bottom:1rem}
+.about-text strong{color:var(--dark)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.stat-card{background:#fff;border-radius:14px;padding:1.2rem 1rem;text-align:center;border:1px solid var(--border)}
+.stat-n{font-family:'M PLUS Rounded 1c',sans-serif;font-size:30px;font-weight:800;color:var(--red);line-height:1}
+.stat-l{font-size:12px;color:var(--gray);margin-top:5px;line-height:1.4}
+.can-do{background:#fff;border-radius:16px;padding:1.5rem;border:1px solid var(--border)}
+.can-do h3{font-size:16px;font-weight:700;margin-bottom:1rem;color:var(--dark)}
+.can-item{display:flex;gap:.8rem;margin-bottom:.9rem;align-items:flex-start}
+.can-icon{font-size:18px;flex-shrink:0;margin-top:2px}
+.can-label{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:2px}
+.can-desc{font-size:13px;color:#555;line-height:1.55}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+
+/* ─── COVERAGE ─── */
+.coverage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.cov-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform .18s,box-shadow .18s;text-decoration:none;color:inherit;display:flex;gap:1rem;align-items:flex-start}
+.cov-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.08)}
+.cov-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.cov-icon.red{background:var(--red-bg)}
+.cov-icon.teal{background:var(--teal-bg)}
+.cov-icon.navy{background:var(--navy-bg)}
+.cov-body h4{font-size:14px;font-weight:700;margin-bottom:.3rem;line-height:1.4}
+.cov-body p{font-size:12px;color:var(--gray);line-height:1.5}
+.cov-link{font-size:12px;color:var(--teal);margin-top:.5rem;display:inline-block}
+
+/* ─── LIBRARY ─── */
+.lib-wrap{display:flex;gap:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;min-height:600px}
+.lib-sb{width:170px;flex-shrink:0;background:var(--gray-light);border-right:1px solid var(--border);padding:12px 0}
+.lib-sb-top{padding:0 14px 10px;border-bottom:1px solid var(--border);margin-bottom:6px}
+.lib-sb-top .t1{font-size:11px;font-weight:700;color:var(--dark)}
+.lib-sb-top .t2{font-size:10px;color:var(--gray);margin-top:1px}
+.lni{display:flex;align-items:center;gap:6px;padding:7px 14px;font-size:12px;color:#555;cursor:pointer;border-left:3px solid transparent;transition:all .12s;user-select:none}
+.lni:hover{background:#fff;color:var(--dark)}
+.lni.on{background:#fff;color:var(--teal);border-left-color:var(--teal);font-weight:700}
+.lni-ic{font-size:12px;width:14px;text-align:center;flex-shrink:0}
+.lni-ct{margin-left:auto;font-size:10px;padding:1px 5px;border-radius:6px;background:#e8e8e4;color:#666;border:1px solid var(--border)}
+.lni.on .lni-ct{background:var(--teal-bg);color:#085041;border-color:var(--teal2)}
+.ldiv{height:1px;background:var(--border);margin:5px 14px}
+.lib-main{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff}
+.lib-topbar{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.lib-topbar h2{font-size:14px;font-weight:700;flex:1;color:var(--dark)}
+.lib-search{position:relative}
+.lib-search input{padding:6px 10px 6px 28px;border:1px solid rgba(0,0,0,.15);border-radius:8px;font-size:12px;width:150px;background:var(--gray-light);outline:none;font-family:inherit}
+.lib-search input:focus{border-color:var(--teal)}
+.lib-search .si{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:11px;color:#aaa}
+.lib-body{flex:1;overflow-y:auto;padding:14px 16px 20px;max-height:580px}
+.sec-h{font-size:10px;font-weight:700;color:#aaa;letter-spacing:.06em;text-transform:uppercase;padding:10px 0 5px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.cards-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:8px;margin-bottom:14px}
+.lcard{border:1px solid var(--border);border-radius:10px;background:#fff;overflow:hidden;transition:border-color .12s}
+.lcard:hover{border-color:rgba(0,0,0,.2)}
+.lcard-h{display:flex;align-items:flex-start;gap:7px;padding:10px 12px 5px}
+.lcard-num{font-size:10px;font-weight:600;color:#aaa;background:#f5f5f2;padding:1px 4px;border-radius:3px;flex-shrink:0;margin-top:1px}
+.lcard-title{font-size:12px;font-weight:600;flex:1;line-height:1.35;color:var(--dark)}
+.badge{font-size:10px;font-weight:700;padding:2px 5px;border-radius:7px;white-space:nowrap;flex-shrink:0;margin-top:1px}
+.bi{background:var(--navy-bg);color:var(--navy)}.bm{background:var(--teal-bg);color:#085041}.bn{background:var(--purple-bg);color:var(--purple)}.bc{background:var(--amber-bg);color:var(--amber)}.bp{background:#FBEAF0;color:#72243E}.be{background:var(--teal-bg);color:#085041}.bw{background:var(--red-bg);color:#712B13}
+.toggle-btn{display:flex;align-items:center;gap:3px;padding:0 12px 4px;font-size:10px;color:#aaa;background:none;border:none;cursor:pointer;width:100%;text-align:left;font-family:inherit}
+.arr{display:inline-block;transition:transform .15s}
+.arr.op{transform:rotate(90deg)}
+.detail{display:none;padding:0 12px 10px;border-top:1px solid rgba(0,0,0,.06)}
+.detail.op{display:block}
+.detail-what{background:var(--gray-light);border-radius:5px;padding:8px 10px;margin-top:8px;font-size:11px;color:#555;line-height:1.65}
+.detail-pts{list-style:none;margin:7px 0 0}
+.detail-pts li{font-size:11px;color:#555;padding:2px 0 2px 12px;position:relative;line-height:1.5}
+.detail-pts li::before{content:'·';position:absolute;left:0;color:var(--teal);font-size:15px;line-height:1.1}
+.detail-foot{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.detail-date{font-size:10px;color:#bbb}
+.note-link{font-size:11px;color:#0F6E56;text-decoration:none;border:1px solid var(--teal2);padding:2px 8px;border-radius:4px}
+.note-link:hover{background:var(--teal-bg)}
+.mag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:8px;margin-bottom:14px}
+.mag-card{border:1px solid var(--border);border-radius:10px;background:#fff;padding:12px 14px;display:flex;gap:10px;transition:border-color .12s}
+.mag-card:hover{border-color:rgba(0,0,0,.2)}
+.mag-icon{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.mag-body{flex:1;min-width:0}
+.mag-cat{font-size:10px;font-weight:700;margin-bottom:2px}
+.mag-title{font-size:12px;font-weight:700;color:var(--dark);margin-bottom:4px;line-height:1.3}
+.mag-desc{font-size:11px;color:#666;line-height:1.5;margin-bottom:6px}
+.mag-link{font-size:11px;color:#0F6E56;text-decoration:none}
+.mag-link:hover{text-decoration:underline}
+.game-card{border:1px solid var(--border);border-radius:10px;background:#fff;padding:14px;margin-bottom:10px}
+.game-inner{display:flex;gap:12px;align-items:flex-start}
+.game-ic{width:44px;height:44px;background:var(--navy-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.game-title{font-size:13px;font-weight:700;margin-bottom:5px}
+.game-date{font-size:11px;color:var(--gray);margin-bottom:4px}
+.game-desc{font-size:12px;color:#555;line-height:1.6}
+.game-links{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.game-link{font-size:11px;color:#0F6E56;text-decoration:none;border:1px solid var(--teal2);padding:3px 9px;border-radius:5px}
+.game-link:hover{background:var(--teal-bg)}
+.lib-empty{padding:50px;text-align:center;font-size:13px;color:#bbb}
+@media(max-width:600px){.lib-wrap{flex-direction:column}.lib-sb{width:100%;display:flex;flex-wrap:wrap;gap:4px;padding:8px}.lni{width:auto;flex:0 0 auto;border-left:none;border-bottom:3px solid transparent}.lni.on{border-bottom-color:var(--teal);border-left:none}}
+
+/* ─── QUIZ ─── */
+.quiz-section{background:var(--gray-light)}
+.quiz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
+.qcard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.4rem;cursor:pointer;transition:all .18s}
+.qcard:hover{border-color:var(--teal2);box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.qcard.answered{border-color:var(--teal2);background:var(--teal-bg)}
+.qcard-num{font-size:11px;font-weight:700;color:var(--red);margin-bottom:.5rem;letter-spacing:.05em}
+.qcard-q{font-size:14px;font-weight:700;color:var(--dark);line-height:1.5;margin-bottom:1rem}
+.qcard-opts{display:flex;flex-direction:column;gap:.5rem}
+.qopt{background:var(--gray-light);border:1px solid var(--border);border-radius:8px;padding:.6rem .9rem;font-size:13px;cursor:pointer;transition:all .15s;text-align:left;font-family:inherit;color:var(--dark);width:100%}
+.qopt:hover{border-color:var(--teal)}
+.qopt.correct{background:var(--teal-bg);border-color:var(--teal);font-weight:700;color:#085041}
+.qopt.wrong{background:var(--red-bg);border-color:var(--red);color:#712B13}
+.qopt.show-ans{background:var(--teal-bg);border-color:var(--teal);color:#085041}
+.qexpl{display:none;margin-top:.9rem;padding:.8rem;background:#f8f8f6;border-radius:8px;font-size:12px;color:#444;line-height:1.6;border-left:3px solid var(--teal)}
+.qexpl.show{display:block}
+.quiz-score{text-align:center;margin-top:2rem;padding:1.5rem;background:#fff;border-radius:14px;border:1px solid var(--border)}
+.quiz-score h3{font-size:18px;font-weight:700;margin-bottom:.5rem}
+.score-num{font-family:'M PLUS Rounded 1c',sans-serif;font-size:40px;font-weight:800;color:var(--red)}
+.quiz-note{margin-top:1rem}
+.quiz-note a{color:var(--teal);font-size:14px;font-weight:700;text-decoration:none}
+
+/* ─── BLOG ─── */
+.note-section{background:#fff}
+.note-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+.note-card{background:var(--gray-light);border-radius:14px;padding:1.4rem;border-left:4px solid var(--red);transition:transform .18s}
+.note-card:hover{transform:translateY(-3px)}
+.note-card .tag{font-size:11px;font-weight:700;color:var(--red);margin-bottom:.4rem}
+.note-card h4{font-size:15px;font-weight:700;margin-bottom:.4rem;line-height:1.5}
+.note-card .meta{font-size:12px;color:var(--gray)}
+.note-more{text-align:center;margin-top:2rem}
+.note-more a{display:inline-block;color:var(--teal);font-size:15px;font-weight:700;text-decoration:none;border:2px solid var(--teal);padding:10px 28px;border-radius:99px;transition:all .15s}
+.note-more a:hover{background:var(--teal-bg)}
+.pref-quiz-card{background:#fff;border:2px solid var(--red2);border-radius:14px;padding:1.4rem;display:flex;gap:1rem;align-items:flex-start;margin-top:1.5rem;text-decoration:none;color:inherit;transition:all .18s}
+.pref-quiz-card:hover{border-color:var(--red);box-shadow:0 8px 24px rgba(216,90,48,.15)}
+.pref-icon{width:52px;height:52px;background:var(--red-bg);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.pref-body h4{font-size:15px;font-weight:700;margin-bottom:.4rem}
+.pref-body p{font-size:13px;color:var(--gray);line-height:1.5}
+.pref-body .badge-r{display:inline-block;background:var(--red-bg);color:var(--red);font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;margin-top:.5rem}
+
+/* ─── CONTACT ─── */
+.contact-box{background:var(--red);border-radius:20px;padding:3rem 2rem;text-align:center;color:#fff}
+.contact-box h3{font-family:'Noto Serif JP',serif;font-size:26px;font-weight:700;margin-bottom:.8rem}
+.contact-box p{font-size:15px;opacity:.88;margin-bottom:1.8rem;line-height:1.7}
+.contact-email{display:inline-block;background:#fff;color:var(--red);font-size:14px;font-weight:700;padding:12px 28px;border-radius:99px;text-decoration:none;transition:transform .15s}
+.contact-email:hover{transform:translateY(-2px)}
+.contact-info{margin-top:1.2rem;font-size:13px;opacity:.75}
+
+/* ─── FOOTER ─── */
+footer{background:var(--dark);color:#fff;padding:2rem;text-align:center;font-size:13px;opacity:.85}
+footer a{color:var(--teal2);text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="scrollTo(0,0)">AED<span>ひろめ隊</span></div>
+  <div class="nav-links">
+    <a onclick="gs('about')">活動について</a>
+    <a onclick="gs('coverage')">掲載実績</a>
+    <a onclick="gs('library')">AEDライブラリー</a>
+    <a onclick="gs('quiz')">クイズ</a>
+    <a onclick="gs('note')">note</a>
+    <a onclick="gs('contact')">お問い合わせ</a>
+  </div>
+  <div class="nav-ham" onclick="toggleMob()"><span></span><span></span><span></span></div>
+</nav>
+<div id="mobmenu">
+  <a onclick="gs('about');toggleMob()">活動について</a>
+  <a onclick="gs('coverage');toggleMob()">掲載実績</a>
+  <a onclick="gs('library');toggleMob()">AEDライブラリー</a>
+  <a onclick="gs('quiz');toggleMob()">クイズ</a>
+  <a onclick="gs('note');toggleMob()">note</a>
+  <a onclick="gs('contact');toggleMob()">お問い合わせ</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+  <div class="hero-inner">
+    <div class="heart">❤️</div>
+    <div class="hero-badge">AED普及活動</div>
+    <h1>知っている人が、<br><em>命を救う。</em></h1>
+    <p>AEDはもっと身近になれる。ゲームで学んで、物語で感じて、街に広げよう。立川市を拠点に、個人でAED普及活動を続けています。</p>
+    <div class="btn-row">
+      <button class="btn-r" onclick="gs('library')">AEDライブラリーへ</button>
+      <button class="btn-o" onclick="gs('quiz')">クイズに挑戦</button>
+    </div>
+  </div>
+</section>
+
+<!-- SELF INTRO -->
+<section style="padding:3.5rem 1.5rem;background:#fff;border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div style="display:flex;gap:2rem;align-items:center;flex-wrap:wrap">
+      <img src="data:image/png;base64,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" style="width:88px;height:88px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--border)">
+      <div style="flex:1;min-width:220px">
+        <div style="font-size:11px;font-weight:700;color:var(--red);letter-spacing:.08em;margin-bottom:.3rem">PROFILE</div>
+        <div style="font-size:22px;font-weight:700;font-family:'Noto Serif JP',serif;margin-bottom:.6rem">小野塚 健一郎</div>
+        <p style="font-size:14px;color:#555;line-height:1.8;max-width:600px">2001年、プールの監視員として初めて心停止に遭遇。AEDを使えなかったが、その場にいた人たちの必死の行動で、結果として助けることができました。<br><br>この経験から、救命の現場はAEDという機械がすべてではなく、「居合わせた人がどう動くか」という心のハードルにあると痛感しました。<br><br>「知っている人が動ける」社会を目指し、小冊子・ゲーム・漫才・マップなど、あらゆる手段でAEDと救命のハードルを下げ続けています。<br><br>立川を中心に、杉並区など都内各地を拠点として活動中。</p>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem">
+          <a href="https://note.com/happy_ferret214" target="_blank" style="font-size:13px;font-weight:700;color:var(--teal);text-decoration:none;border:1.5px solid var(--teal2);padding:5px 14px;border-radius:99px;transition:background .15s" onmouseover="this.style.background='var(--teal-bg)'" onmouseout="this.style.background=''">noteを読む</a>
+          <button onclick="gs('contact')" style="font-size:13px;font-weight:700;color:var(--red);background:var(--red-bg);border:none;padding:5px 14px;border-radius:99px;cursor:pointer;font-family:inherit">お問い合わせ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="slabel">About</div>
+    <div class="stitle">衛生管理者が、AEDを広める理由</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>職場の安全衛生管理を担いながら、個人でAED普及啓発活動を続けています。</p>
+        <p>専門家の講習とは少し視点を変え、<strong>「いざという時の心のブレーキをどう外すか」</strong>「日常の中でどうAEDを見つけるか」を、小冊子・ゲーム・小説・エッセイで楽しく届けます。</p>
+        <p>「難しい、怖い」というイメージを、<strong>「これなら自分にもできるかも」</strong>という自信に変えるお手伝いをしています。</p>
+        <div class="stats">
+          <div class="stat-card"><div class="stat-n">1冊</div><div class="stat-l">立川市AEDガイドブック刊行</div></div>
+          <div class="stat-card"><div class="stat-n">8本</div><div class="stat-l">ブラウザゲーム制作</div></div>
+          <div class="stat-card"><div class="stat-n">27+</div><div class="stat-l">note記事（随時更新）</div></div>
+        </div>
+      </div>
+      <div class="can-do">
+        <h3>🙋 こんなことができます</h3>
+        <div class="can-item">
+          <div class="can-icon">🎤</div>
+          <div><div class="can-label">講演会</div><div class="can-desc">学校・企業・地域団体むけにAED普及講座を実施。高校生約300名への講演実績あり。</div></div>
+        </div>
+        <div class="can-item">
+          <div class="can-icon">🗺️</div>
+          <div><div class="can-label">AEDマップ作製ワークショップ</div><div class="can-desc">自分たちの地域のAEDを歩いて探し、マップに落とし込む体験型ワークショップ。<a href="https://www.google.com/maps/d/u/0/viewer?hl=ja&mid=1azti_3lIAn9OZA0vOhLM8OoNybZLHuI&ll=35.57682187629004%2C139.4189246&z=11" target="_blank" style="color:var(--teal);font-weight:700">→ 立川市AEDマップを見る</a></div></div>
+        </div>
+        <div class="can-item">
+          <div class="can-icon">📖</div>
+          <div><div class="can-label">小冊子作製・提供</div><div class="can-desc">AED啓発のための自作小冊子。下記2種を無料公開中。<br>
+            <a href="https://zizzo0207080109100216-beep.github.io/sanpo5/" target="_blank" style="color:var(--teal);font-weight:700;font-size:13px">→ いのちを守る立川さんぽ</a><br>
+            <a href="https://zizzo0207080109100216-beep.github.io/suspense3/" target="_blank" style="color:var(--teal);font-weight:700;font-size:13px">→ AEDサスペンス小冊子</a>
+          </div></div>
+        </div>
+        <div class="can-item">
+          <div class="can-icon">🚶</div>
+          <div><div class="can-label">出前講座</div><div class="can-desc">学校（市民科など）や自治会での、街歩きを交えたAED体験学習</div></div>
+        </div>
+        <div class="can-item">
+          <div class="can-icon">💬</div>
+          <div><div class="can-label">アドバイス・相談</div><div class="can-desc">施設・店舗でのAED設置・周知に関する市民目線のご相談</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section id="coverage">
+  <div class="wrap">
+    <div class="slabel">Coverage</div>
+    <div class="stitle">掲載・紹介実績</div>
+    <p class="sdesc">ありがたいことに、複数のメディアや地域情報誌に取り上げていただきました。</p>
+    <div class="coverage-grid">
+      <a class="cov-card" href="https://tamatebakonet.fgarden-s.com/files/user/ecoutezbien/ecoutezbien2409.pdf" target="_blank">
+        <div class="cov-icon red">📰</div>
+        <div class="cov-body">
+          <h4>えくてびあん（地域情報誌）</h4>
+          <p>地域コミュニティ誌にAED普及活動が掲載。活動の背景と立川でのガイドブック制作について。</p>
+          <span class="cov-link">PDFで読む →</span>
+        </div>
+      </a>
+      <a class="cov-card" href="https://iine-tachikawa.net/matome/122993/" target="_blank">
+        <div class="cov-icon teal">🌐</div>
+        <div class="cov-body">
+          <h4>いいね！立川</h4>
+          <p>立川市の地域情報サイト「いいね！立川」にてAED普及活動が紹介されました。</p>
+          <span class="cov-link">記事を読む →</span>
+        </div>
+      </a>
+      <a class="cov-card" href="https://tachikawa-akishima.goguynet.jp/2024/06/01/aed/" target="_blank">
+        <div class="cov-icon navy">📱</div>
+        <div class="cov-body">
+          <h4>地域NEWS 号外NET立川市・昭島市</h4>
+          <p>地域ニュースメディア「号外NET」にてAEDガイドブックと活動内容が紹介。</p>
+          <span class="cov-link">記事を読む →</span>
+        </div>
+      </a>
+      <a class="cov-card" href="https://machinet-tachikawa.org/%E3%80%90%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%EF%BC%81%E3%80%91-%E7%89%A9%E8%AA%9E%E3%81%A8%E5%9C%B0%E5%9B%B3%E3%81%A7%E4%BC%9D%E3%81%88%E3%82%8B%E3%80%81/" target="_blank">
+        <div class="cov-icon red">🏙️</div>
+        <div class="cov-body">
+          <h4>たちかわまちねっとWeb（立川市社会福祉協議会）</h4>
+          <p>「物語と地図で伝える、心理的障壁を取り払うAED啓発」として活動が紹介。出前講座・ワークショップの受付も掲載。</p>
+          <span class="cov-link">掲載ページを読む →</span>
+        </div>
+      </a>
+      <a class="cov-card" href="https://www.google.com/maps/d/u/0/viewer?hl=ja&mid=1azti_3lIAn9OZA0vOhLM8OoNybZLHuI&ll=35.57682187629004%2C139.4189246&z=11" target="_blank">
+        <div class="cov-icon teal">📍</div>
+        <div class="cov-body">
+          <h4>立川市 AEDマップ（Googleマイマップ）</h4>
+          <p>ワークショップ参加者とともに作製した、立川市内のAED設置場所マップ。市民目線で地道に集めたデータを公開中。</p>
+          <span class="cov-link">マップを開く →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section id="library" style="background:var(--gray-light)">
+  <div class="wrap">
+    <div class="slabel">AED Library</div>
+    <div class="stitle">AEDライブラリー</div>
+    <p class="sdesc">noteで発表したAED関連コンテンツを全カテゴリーで検索・閲覧できます。</p>
+    <div class="lib-wrap">
+      <div class="lib-sb">
+        <div class="lib-sb-top"><div class="t1">小野塚健一郎</div><div class="t2">AED図書館</div></div>
+        <div class="lni on" onclick="lnav('all',this)"><span class="lni-ic">🏛️</span>すべて<span class="lni-ct" id="lnc-all">0</span></div>
+        <div class="lni" onclick="lnav('info',this)"><span class="lni-ic">💡</span>AED基礎知識<span class="lni-ct" id="lnc-info">0</span></div>
+        <div class="lni" onclick="lnav('map',this)"><span class="lni-ic">🗺️</span>設置場所情報<span class="lni-ct" id="lnc-map">0</span></div>
+        <div class="lni" onclick="lnav('news',this)"><span class="lni-ic">📰</span>ニュース・時事<span class="lni-ct" id="lnc-news">0</span></div>
+        <div class="lni" onclick="lnav('essay',this)"><span class="lni-ic">✍️</span>エッセイ<span class="lni-ct" id="lnc-essay">0</span></div>
+        <div class="ldiv"></div>
+        <div class="lni" onclick="lnav('novel',this)"><span class="lni-ic">📖</span>小説・創作<span class="lni-ct" id="lnc-novel">0</span></div>
+        <div class="lni" onclick="lnav('comic',this)"><span class="lni-ic">🎤</span>漫才・コント<span class="lni-ct" id="lnc-comic">0</span></div>
+        <div class="lni" onclick="lnav('poem',this)"><span class="lni-ic">🌿</span>詩・ポエム<span class="lni-ct" id="lnc-poem">0</span></div>
+        <div class="ldiv"></div>
+        <div class="lni" onclick="lnav('game',this)"><span class="lni-ic">🎮</span>ゲーム<span class="lni-ct">8</span></div>
+        <div class="lni" onclick="lnav('mag',this)"><span class="lni-ic">📚</span>マガジン<span class="lni-ct">7</span></div>
+      </div>
+      <div class="lib-main">
+        <div class="lib-topbar">
+          <h2 id="ltitle">すべてのコンテンツ</h2>
+          <div class="lib-search"><span class="si">🔍</span><input type="text" id="lq" placeholder="キーワード検索..." oninput="lrender()"></div>
+        </div>
+        <div class="lib-body" id="larea"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="wrap">
+    <div class="slabel">Quiz</div>
+    <div class="stitle">AEDクイズ</div>
+    <p class="sdesc">全問正解できれば、あなたはAED知識の持ち主。さあ挑戦。</p>
+    <div class="quiz-grid" id="quiz-area"></div>
+    <div class="quiz-score" id="quiz-score" style="display:none">
+      <h3>結果発表！</h3>
+      <div class="score-num" id="score-txt"></div>
+      <p id="score-comment" style="color:var(--gray);font-size:14px;margin-top:.5rem"></p>
+    </div>
+    <div class="quiz-note" style="text-align:center;margin-top:1.2rem">
+      <p style="font-size:13px;color:var(--gray);margin-bottom:.5rem">都道府県別AEDクイズはnoteで！</p>
+      <a href="https://note.com/happy_ferret214/n/ne8fc4003b1e3" target="_blank" style="color:var(--teal);font-weight:700;font-size:14px;text-decoration:none">あなたの街のAEDを知ろう！都道府県別クイズ →</a>
+    </div>
+  </div>
+</section>
+
+<!-- NOTE -->
+<section class="note-section" id="note">
+  <div class="wrap">
+    <div class="slabel">Blog / note</div>
+    <div class="stitle">最近のnote</div>
+    <p class="sdesc">ユーモアと本気が混在する、AED普及活動の記録。</p>
+    <div class="note-cards">
+      <a href="https://note.com/happy_ferret214/n/n016840fd85d8" target="_blank" style="text-decoration:none;color:inherit">
+        <div class="note-card"><div class="tag">AED基礎</div><h4>AEDを武器として使わないでください — 漫画・映画の誤描写まとめ</h4><div class="meta">2025年5月 · note</div></div>
+      </a>
+      <a href="https://note.com/happy_ferret214/n/n8d48ec79ee39" target="_blank" style="text-decoration:none;color:inherit">
+        <div class="note-card"><div class="tag">設置場所</div><h4>プロジェクトAED「乱立する救命地図、命を繋ぐ挑戦」</h4><div class="meta">2025年10月 · note · ❤️98</div></div>
+      </a>
+      <a href="https://note.com/happy_ferret214/n/n979a3689add8" target="_blank" style="text-decoration:none;color:inherit">
+        <div class="note-card"><div class="tag">小説</div><h4>『その手の意味を、僕は知っていた』— 手話×AED短編小説</h4><div class="meta">2025年5月 · note · ❤️113</div></div>
+      </a>
+    </div>
+    <a class="pref-quiz-card" href="https://note.com/happy_ferret214/n/ne8fc4003b1e3" target="_blank">
+      <div class="pref-icon">🗾</div>
+      <div class="pref-body">
+        <h4>あなたの街のAEDを知ろう！都道府県別クイズ</h4>
+        <p>ヒントから都道府県を当てるクイズ形式で、地域ごとのAED普及エピソードを学べます。全5問。あなたの地元は出るかも？</p>
+        <span class="badge-r">noteで読む →</span>
+      </div>
+    </a>
+    <div class="note-more">
+      <a href="https://note.com/happy_ferret214" target="_blank">noteで全記事を読む ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--gray-light)">
+  <div class="wrap">
+    <div class="slabel">Contact</div>
+    <div class="stitle">お問い合わせ</div>
+    <div class="contact-box">
+      <h3>一緒にAEDを広めませんか？</h3>
+      <p>出前講座・取材・コラボレーション・AED設置の相談など、<br>なんでもお気軽にどうぞ。返信は必ずします。</p>
+      <div id="cform" style="max-width:480px;margin:0 auto;text-align:left">
+        <div style="margin-bottom:.8rem">
+          <input id="cf-name" type="text" placeholder="お名前" style="width:100%;padding:10px 14px;border-radius:8px;border:none;font-size:14px;font-family:inherit;outline:none">
+        </div>
+        <div style="margin-bottom:.8rem">
+          <input id="cf-email" type="email" placeholder="メールアドレス" style="width:100%;padding:10px 14px;border-radius:8px;border:none;font-size:14px;font-family:inherit;outline:none">
+        </div>
+        <div style="margin-bottom:1rem">
+          <textarea id="cf-msg" placeholder="メッセージ" rows="4" style="width:100%;padding:10px 14px;border-radius:8px;border:none;font-size:14px;font-family:inherit;outline:none;resize:vertical"></textarea>
+        </div>
+        <div style="text-align:center">
+          <button onclick="sendForm()" style="background:#fff;color:var(--red);border:none;padding:12px 32px;border-radius:99px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">送信する</button>
+        </div>
+        <div id="cf-msg2" style="display:none;text-align:center;margin-top:1rem;font-size:14px;background:rgba(255,255,255,.2);padding:12px;border-radius:8px"></div>
+      </div>
+      <div class="contact-info" style="margin-top:1.4rem">担当：小野塚 健一郎（おのづか けんいちろう）<br>zizzo0207080109100216@gmail.com</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 小野塚健一郎 / AEDひろめ隊 ｜ AED普及活動家</p>
+  <p style="margin-top:.5rem"><a href="https://note.com/happy_ferret214" target="_blank">note</a></p>
+</footer>
+
+<script>
+function gs(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function toggleMob(){const m=document.getElementById('mobmenu');m.style.display=m.style.display==='flex'?'none':'flex'}
+function sendForm(){
+  const name=document.getElementById('cf-name').value.trim();
+  const email=document.getElementById('cf-email').value.trim();
+  const msg=document.getElementById('cf-msg').value.trim();
+  const out=document.getElementById('cf-msg2');
+  if(!name||!email||!msg){out.style.display='block';out.textContent='⚠️ お名前・メールアドレス・メッセージをご入力ください。';return;}
+  const body=`お名前：${name}\nメールアドレス：${email}\n\nメッセージ：\n${msg}`;
+  const mailto=`mailto:zizzo0207080109100216@gmail.com?subject=${encodeURIComponent('【AED活動HP】お問い合わせ：'+name)}&body=${encodeURIComponent(body)}`;
+  window.location.href=mailto;
+  out.style.display='block';
+  out.textContent='✅ メーラーが開きます。開かない場合は zizzo0207080109100216@gmail.com へ直接ご連絡ください。';
+}
+
+/* ── LIBRARY ── */
+const LDATA={
+info:[
+  {num:'001',title:'AEDとは何か — 基本と2004年解禁の歴史',date:'2024年〜',ba:'bi',bl:'AED基礎',
+   what:'AEDが何者かを基本から解説。2004年に一般市民に開放されるまでの歴史と誰でも使える理由を説明する入門記事。',
+   pts:['2004年7月以前はAEDの使用は医療従事者のみに限定されていた','電源を入れれば音声ガイダンスが全手順を指示するため「覚える」必要はない','心室細動（心臓がぴくぴく震える状態）に電気ショックを与えて正常に戻す機器','1分ごとに救命率が約10%低下。早期使用がそのまま命の差になる','資格・免許は不要。誰でも法的に使用できる'],
+   url:'https://note.com/happy_ferret214'},
+  {num:'002',title:'AEDはしゃべります！ — 国内7社の音声ガイダンス全文まとめ',date:'2024年8月',ba:'bi',bl:'AED基礎',
+   what:'日本光電・フィリップス・オムロン・旭化成ゾール・日本ストライカー・CU・日本ライフライン7社のAED音声ガイダンスを全文収録した保存版。',
+   pts:['電源を入れてあとは声に従う——それだけ覚えれば使える','日本光電（シェアNo.1）はフタを開けると自動電源ON、女性音声','ガイダンス例：「胸を裸に」→「パッドを貼って」→「体に触れないで」→「ボタンを押して」','2分ごとに自動で心電図再解析し救急隊到着まで繰り返し指示','バイリンガル対応機種は外国人対応も可能'],
+   url:'https://note.com/happy_ferret214/n/na08cf17fa866'},
+  {num:'003',title:'AEDを武器として使わないでください — 漫画・映画の誤描写まとめ',date:'2025年5月',ba:'bi',bl:'AED基礎',
+   what:'ヒロアカ・ワンパンマン・ベイマックス・ゴジラxコング・自動販売機転生など多数の人気作品でのAED誤描写をユーモアでツッコみながら正しい知識を伝える。',
+   pts:['AEDは人間の心臓専用。怪物・動物・ゾンビには使えない','AEDを武器（スタンガン・電撃）として使うのは絶対NG','「DIYでAED製作」「メルカリで中古入手」も禁止——正規品のみ','ベイマックスの「手をこすってAEDにする」機能——全人類が欲しいが現実にはない','フィクションの誤描写が「AEDは難しい」という誤解を生む'],
+   url:'https://note.com/happy_ferret214/n/n016840fd85d8'},
+  {num:'004',title:'そんな胸毛にAEDかよ！？ — 「胸毛問題」の真実',date:'2025年2月',ba:'bi',bl:'AED基礎',
+   what:'AED講習の定番ネタ「胸毛が濃い人へのパッドの貼り方」を真剣に検証。実は2010年以降、講習ではほぼ教えなくなっているという事実を明かす。',
+   pts:['2010年頃から市民向け講習では「胸毛問題」は原則教えない方針に','右鎖骨下と左脇腹に貼るため全身毛むくじゃらでも毛の少ない場所は必ずある','剃刀・ハサミはオプション品——全機種に入っているわけではない','胸毛を剃る時間があれば、その分だけ生存率が下がる','「とにかく動く」を教える講習が大切'],
+   url:'https://note.com/happy_ferret214/n/nb4d8d0ab6d3f'},
+  {num:'005',title:'「心停止の名は。」— AEDの誤解をユーモアで解く名称見直しのご提案',date:'2025年4月',ba:'bi',bl:'AED基礎',
+   what:'「心停止」という言葉への誤解（＝もう終わり）を、君の名は。のパロディ形式でユーモラスに解体する記事。',
+   pts:['「心停止」は「正常なリズムを失った状態」のことが多く完全停止ではない','心室細動はAEDで正常に戻せる可能性が高い','AEDがある・ない、誰かが動く・動かないで50%以上の命の分かれ道','「心停止＝終わり」という思い込みがAEDを使う勇気を奪っている','言葉の名前を変えるだけで人の行動は変わる——という考察'],
+   url:'https://note.com/happy_ferret214/n/nd53e5d9d7d22'},
+  {num:'006',title:'「とりあえず生！」のノリで「とりあえずAED！」は、やめてください。',date:'2025年2月',ba:'bi',bl:'AED基礎',
+   what:'居酒屋の「とりあえず生ビール」になぞらえ、「とりあえずAED＝すぐ貼る」の思考停止を止める記事。AEDを使う前に必ず確認すべき「反応と呼吸の二段構え」を軽妙に解説。いいね89件の人気記事。',
+   pts:['AEDは「心停止している人」専用——誰にでも貼っていいわけではない','使用前に必ず①声かけ・肩を叩く（反応確認）②胸の上下を見る（呼吸確認）を10秒以内で実施','「とりあえずAED！」と叫ぶのは正解。しかし「とりあえず貼る」は危険','心停止なら1分遅れるごとに救命率が約10%低下——急ぐことは正しい','「とりあえず生の後にメニューを見るように、AEDの後に意識と呼吸を確認して」'],
+   url:'https://note.com/happy_ferret214/n/ne3fb7114fb68'},
+  {num:'007',title:'電気の子 ～天気の子×AEDの使用条件とガイダンス～',date:'2025年4月',ba:'bi',bl:'AED基礎',
+   what:'新海誠「天気の子」の陽菜と、AEDを「電気の子」として対比させながら、AEDの正しい使用条件とガイダンスの重要性を解説。2018年の意識ある女子高校生へのショック実例など実際の事故も紹介。',
+   pts:['AEDを使用してよい条件は①反応がない②正常な呼吸がない③脈がない（医療従事者のみ）の三つ','2018年、意識がある女子高校生に教諭がショックを与えた事故が実際に発生','「ショックが必要」とAEDが言っても、意識・呼吸確認なしに従うのは人の誤り','オートショックAEDの登場で怖さは減るが、ガイダンスを聞かない分感電リスクが高まる','「離れてください」が聞こえたら即座に離れる——ガイダンスに従うことが最優先'],
+   url:'https://note.com/happy_ferret214/n/n3906ce1b0023'},
+  {num:'008',title:'AEDの戸締り ～AEDのボックスを開けると大音量が鳴り響きます～',date:'2025年4月',ba:'bi',bl:'AED基礎',
+   what:'新海誠「すずめの戸締り」×AED。2023年12月に実際に起きた「東海道新幹線でAED使用中に誤って送電保護スイッチを押して停電した事故」を、すずめと草太のフィクションで描きながら、AEDボックスのブザーと注意点を解説。',
+   pts:['AEDのボックスを開けると大音量（約100dB）のブザーが鳴る——これは盗難防止と周囲への合図','2023年12月、新幹線内でAED使用中に乗客が送電保護スイッチを誤押し、停電・緊急停車が発生','ブザーを止めるには扉を閉めるか電源スイッチオフ——送電系統には絶対触れない','ブザーは「うるさい機械音」ではなく「誰かが命を救おうとしている」という合図','大事なのは"開ける勇気"——間違えても責めることより命を救う行動が最優先'],
+   url:'https://note.com/happy_ferret214/n/n3a973fa6bf18'},
+  {num:'009',title:'AEDの使い方教えません。でも話したい、誰も教えてくれないAEDの話',date:'2024年10月',ba:'bi',bl:'AED基礎',
+   what:'「AEDの使い方は教えない——なぜなら電源を入れればガイダンスが全部教えてくれるから」。その代わりに4問のクイズ形式で、誰も教えてくれなかったAEDの本質的な知識を解説する入門記事。',
+   pts:['Q1：AEDは誰でも無条件で使える？→×。市民は使えるが、コーチ・警察官・消防士などは4条件を満たす必要あり','Q2：倒れている人がいたらとりあえず使う？→×。「反応がない」「普段通りの呼吸がない」の確認が必須','Q3：AEDはすべての心停止に効果がある？→×。有効なのは心室細動・無脈性心室頻拍のみ','AEDが効かない心停止（完全停止）では「ショックは不要です、胸骨圧迫を」とガイダンスが指示する','まとめ：AEDは心臓を動かす機械ではなく、心臓が正常に動くよう「促す」機械'],
+   url:'https://note.com/happy_ferret214/n/n6665c20c1680'},
+  {num:'I11',title:'チ。— 大量出血における「ショックは不要です」の真実',date:'2025年3月',ba:'bi',bl:'AED基礎',
+   what:'漫画「チ。～地球の運動について～」×AED。銃創で血がドバドバ出ているときにAEDは何ができるのか？大量出血が原因の心停止では「ショックは不要です」とガイダンスが流れる理由を、ガリレオの地動説になぞらえて解説。いいね66件。',
+   pts:['大量出血が原因の心停止は「無脈性電気活動（PEA）」という状態——心臓は電気的に動いているが血が足りず脈がない','AEDはVF（心室細動）とVT（無脈性心室頻拍）にしか有効でない。PEAには「ショックは不要です」と案内する','「AEDがショックしない＝故障」という誤解が現場で生まれやすい——これは正常な判断','PEAでは胸骨圧迫と人工呼吸（バックバルブマスク等）が命綱になる','「AEDは万能じゃない。でも心臓を押し続ける。地球は回る——俺は胸を押し続ける」で締めくくる'],
+   url:'https://note.com/happy_ferret214/n/n4b1ad1008af2'},
+  {num:'I12',title:'AEDだけじゃダメ！心停止の10秒ミステリー',date:'2025年3月',ba:'bi',bl:'AED基礎',
+   what:'AEDが「心停止かどうか判断しない機械」であることを軽妙に解説。心停止の種類（VF・VT・心静止・PEA）、一般市民が脈ではなく呼吸と反応で判断すべき理由、10秒ルール、ポケットマスクの活用まで網羅した決定版記事。いいね62件。',
+   pts:['AEDには「心停止かどうか判断する機能はない」——波形を見てショックが必要か判断するだけ','AEDが活躍するのはVF（心室細動）とVT（無脈性心室頻拍）のみ。心静止・PEAには効かない','一般市民が脈を正確に測るのは難しい——呼吸と反応の確認（10秒以内）が正解','「普段通りの呼吸がない」「反応がない」で心停止を疑ってすぐ行動——迷ったら心停止','人工呼吸にはポケットマスクやバッグバルブマスクを。感染リスクを減らして酸素を届ける'],
+   url:'https://note.com/happy_ferret214/n/n7711d8740b38'},
+  {num:'I13',title:'「AED普及活動を通じたボランティア意識調査」の結果と考察',date:'2025年11月',ba:'bi',bl:'AED基礎',
+   what:'高校生約300名を対象にした講演会後のアンケート調査結果を分析。65%が「AEDを使うことを躊躇する」と回答した背景と、行動変容を促すための3つの提言を詳細に論じる。小野塚さん自身が講演者として学校に呼ばれた実績記事。いいね37件。',
+   pts:['65%が「AED使用を躊躇する」——知識はあるが責任への不安と経験不足で行動にブレーキがかかる','75%が実技未経験または知識のみ——「知っている」と「できる」の間に大きな乖離','55%が「AEDを自分ごとと感じない」——突発的な人命救助を日常のボランティアと結びつけにくい','講演後40%がボランティアに「関心を持った」——潜在的意欲はあるが具体的イメージが足りない','提言：①実技による自己効力感の醸成 ②法的保護の明確化（善きサマリア人の法）③AED使用を「一瞬のボランティア」として再定義'],
+   url:'https://note.com/happy_ferret214/n/n5a0a7606e660'},
+  {num:'I14',title:'"あの時、知ってたら…"を防ぐ、AEDの場所ガイド',date:'2025年6月',ba:'bi',bl:'AED基礎',
+   what:'「知っていれば動けた」という後悔を防ぐための、AED設置場所の探し方・見つけ方ガイド。いいね107件の人気記事。設置場所の種類と日常での気づき方を優しくまとめた。',
+   pts:['①医療機関（病院・歯科・クリニック）——意外と見落としがちな歯科医院にも設置あり','②都市部の主要駅・バスターミナル・フェリー乗り場——改札や駅員さんに尋ねるのが近道','③公共施設（学校・役所・図書館・体育館・交番）——ただし営業時間に注意','④商業施設（デパート・コンビニ・ドラッグストア）——すべてではないが設置が進んでいる','目印は「赤いハートに稲妻マーク」のシールやポスター。日常で見かけたらメモしておこう'],
+   url:'https://note.com/happy_ferret214/n/n2946ab2f4cd2'},
+],
+map:[
+  {num:'006',title:'AEDが設置されているコンビニ — 全国自治体別一覧（令和7年4月）',date:'2025年5月（随時更新）',ba:'bm',bl:'設置場所',
+   what:'全国でAEDを設置しているコンビニと対応している自治体を都道府県別にまとめたデータベース。',
+   pts:['北海道：コープさっぽろ全道107店舗、セブンイレブン札幌山の手3条店ほか','関東：入間市・戸田市・蕨市・上尾市・熊谷市・越谷市など多数','栃木：小山市・栃木市・日光市（ローソン鬼怒川滝店・ローソン足尾店）など','自治体によって設置コンビニは異なる。すべてのコンビニにあるわけではない','表に載っていない情報があれば小野塚さんへ情報提供を呼びかけ中'],
+   url:'https://note.com/happy_ferret214/n/n8e6398a2b6aa'},
+  {num:'007',title:'都道府県・市町村別 AEDマップ完全一覧',date:'2025年4月（随時更新）',ba:'bm',bl:'設置場所',
+   what:'全国の自治体が独自に作成・公開しているAEDマップのURLを都道府県別にまとめた日本最大規模のリンク集。',
+   pts:['日本全国AEDマップ・日本救急医療財団AEDマップ・AED N@VI の3大マップを解説','AED N@VIは「2名以上のボランティアが確認した情報のみ掲載」という高精度マップ','北海道から沖縄まで市区町村単位のGoogleマイマップも多数掲載','ルート検索・ハザードマップ・医療機関を同時検索できるGISマップも紹介','観光スポットに行く前にAEDマップを確認することを推奨'],
+   url:'https://note.com/happy_ferret214/n/nb43c8d39c284'},
+  {num:'008',title:'いざという時に！東京駅から始まるAED設置場所探しの旅（JR東日本篇）',date:'2024年9月',ba:'bm',bl:'設置場所',
+   what:'早朝の駅でAEDが見つからず「AEDが…見つかりません！」と叫ぶ人を目撃した体験からJR東日本各駅のAED設置場所をまとめた実用記事。',
+   pts:['JR東日本の駅サイト・構内図にはAEDの位置が載っていないことが多い','AEDは「低い位置・目立たない場所」に設置されているケースが多い','東京駅はオレンジ色のAEDが特定の柱付近に設置（記事内に図解あり）','駅係員がいない早朝や深夜は特にAED場所の事前把握が重要','「いざとなれば駅員に聞く」が通用しない時間帯のための備え情報'],
+   url:'https://note.com/happy_ferret214/n/nc0ebce9e803c'},
+  {num:'009',title:'プロジェクトAED「乱立する救命地図、命を繋ぐ挑戦」',date:'2025年10月',ba:'bm',bl:'設置場所',
+   what:'中島みゆき「プロジェクトX」形式の壮大なルポ。日本に推計71万台のAEDがあるのに「どこにあるか」がわからない——3つの主要マップが乱立し統合されない問題に、筆者自身が当事者として挑む記事。いいね98件。',
+   pts:['日本全国AEDマップ（36万件）・全国AEDマップ（36万件）・AED N@VI（6万件）の3つが並立、重複多数','71万台のAEDのうち位置が確実にわかるのは半数以下——1分で救命率10%低下なのに場所がわからない','2026年春に民間・財団・団体が協力し「オールジャパンのAEDマップ」統合を目指す計画が進行中','最大の壁は全国1700超の自治体——それぞれが独自規格でデータを保持し統合に参加しない','「僕が作ったページは小さな灯りだ。でも誰かが繋げてくれたら」——筆者自身の言葉で締めくくる'],
+   url:'https://note.com/happy_ferret214/n/n8d48ec79ee39'},
+  {num:'M05',title:'2026年最初のAED記事は、マップ検索ツールのプレゼント',date:'2026年1月',ba:'bm',bl:'設置場所',
+   what:'AEDマップが3種類乱立して「結局どれを見ればいいの？」という迷子を解消するために作ったツール。自治体を選ぶと公式AEDマップへ直接飛べる入口集。いいね90件。2026年の1発目の記事。',
+   pts:['問題：自治体のAEDマップは市ホームページの奥深く「防災→健康→救急→PDF」でスマホでは辿り着けない','作ったツール：自治体を選ぶだけで公式AEDマップへ直接アクセスできる入口まとめページ','「AEDを探す手段がない」ではなく「まとまっていない」が本当の問題','「使わなくていい。ブックマークするだけでもいい。正月の時間に地元を一度だけ見てほしい」','ツールURL：https://zizzo0207080109100216-beep.github.io/AEDmap-/'],
+   url:'https://note.com/happy_ferret214/n/n7a44b5a7d84f'},
+],
+news:[
+  {num:'009',title:'高須院長VSひろゆき氏！？ AEDの女性問題とデマ問題の解決策',date:'2025年1月',ba:'bw',bl:'ニュース',
+   what:'ひろゆき氏が「女性にAEDを使った男性が強制わいせつ罪で被害届を出された」とXで投稿し炎上。高須院長の「訴えられても本望」という姿勢と対比しながら、AED普及の最大の壁「女性問題」と「デマ問題」の解決策を論じる。',
+   pts:['ひろゆき氏投稿は数年前の事例で真偽に重大な疑問符。デマが「AEDは異性に使えない」という風潮を生んでいる','高須院長は「命を救う行為が最優先。訴えられても本望」と医療従事者としての覚悟を表明','救命行為をためらう背景：法的責任の恐怖・プライバシー問題・社会的批判・知識不足が複雑に絡む','解決策として法整備（救命者保護法の整備）、教育の充実、デマ対策の強化を提案','2004年の厚労省通知で「救命のためやむを得ず行った場合は責任を問われない」と明示されている'],
+   url:'https://note.com/happy_ferret214/n/n13c971b3370e'},
+  {num:'010',title:'【速報】フクダ電子、国産AEDの自社生産を開始 — 国内2社体制へ',date:'2025年10月',ba:'bw',bl:'ニュース',
+   what:'フクダ電子が完全国産AED「ダイナハート AED A1D」の自社生産を開始。日本経済新聞にもピックアップされた重要ニュースをアライブNEWS形式で。',
+   pts:['これまで国産AEDは日本光電工業のみ。フクダ電子参入で2社体制に','新製品は本体・パッド・バッテリーすべて国内生産','フクダ電子は国内AED販売シェア4割獲得を目標として掲げる','多言語対応・わかりやすい操作説明にこだわったユーザビリティ重視設計','JEFFユナイテッド千葉のホームスタジアム「フクダ電子アリーナ」のメーカー'],
+   url:'https://note.com/happy_ferret214/n/n81b62abc1b73'},
+  {num:'N03',title:'AED自主回収と手描き風AIイラスト、今知っておきたい2つの話題',date:'2025年8月',ba:'bw',bl:'ニュース',
+   what:'アライブNEWS形式。オムロンヘルスケアが内部基板の不具合により「レスキューハートHDF-3500」約1万8000台を自主回収。AEDがショックしない＝故障という誤解を防ぐ解説つき。いいね46件。',
+   pts:['対象機種：オムロン「レスキューハートHDF-3500」2023年7月〜2025年5月出荷分・約1万8000台','内部基板の不具合が原因——ただし救命現場での不具合報告はゼロ','AEDがショックしないのは故障ではなく「ショック不要な心停止」と判断しているケースが多い','PEA（無脈性電気活動）や心静止ではAEDが「ショックは不要です」とアナウンスするのは正常動作','もし対象機種を使用している施設は速やかにオムロンに連絡を'],
+   url:'https://note.com/happy_ferret214/n/nb787d77ae34c'},
+  {num:'N04',title:'「8.5秒の奇跡」～Bリーグ初の選手心停止およびAED使用例に学ぶ～',date:'2025年11月',ba:'bw',bl:'ニュース',
+   what:'日本アスレティックトレーニング学会誌に掲載されたBリーグ試合中の選手心停止症例報告を解説。倒れてから約1分40秒でAEDショック成功、約2分で脈回復、6分で意識保持のまま退場した奇跡の対応を分析。いいね54件。',
+   pts:['心臓突然死の救命目標「電気ショックまで3分以内」を大幅に上回る1分40秒での対応成功','成功の鍵は緊急時対応計画（EAP）と反復訓練——「誰がAEDを運ぶか、誰が胸骨圧迫か」が体に染みついていた','専門家は「思考を経由せず体が反射的に動く筋肉の記憶の領域に達していた」と評価','選手は後遺症なく社会復帰——Bリーグ初の公式症例報告として医学会誌に掲載','「AEDの場所を知っているか」「チームで役割分担ができているか」が生死を分ける'],
+   url:'https://note.com/happy_ferret214/n/n4bdeb68b5ec5'},
+  {num:'N05',title:'中村俊輔がAEDを抱えて走った理由 — JリーグとAED',date:'2025年8月',ba:'bw',bl:'ニュース＋エッセイ',
+   what:'横浜FC対浦和戦でサポーターが心停止。中村俊輔コーチがAEDを手に観客席へ駆けた。松田直樹の死とJリーグの変革を描くエッセイ。',
+   pts:['2025年8月9日、ニッパツ三ツ沢球技場でサポーターが突然倒れた','中村俊輔が誰よりも早くAEDを手に走った。迷いはなかった','松田直樹の死（2011年、練習中の心停止。AEDなく間に合わなかった）が背景','その死を機にJリーグは全スタジアムへのAED複数台設置と講習を義務化','「マツさんの死を無駄にしない」——俊輔を走らせたのはその誓いだった'],
+   url:'https://note.com/happy_ferret214/n/n1760b3d5b1fc'},
+  {num:'N06',title:'AEDがある回転ずし「はまいね！」～はま寿司がAEDを設置した話～',date:'2026年2月',ba:'bw',bl:'ニュース',
+   what:'はま寿司がショッピングセンター内を除く全国594店舗にAEDを設置し、店長約600人に救命研修を実施。外食産業がAEDを標準装備にするという発想と意義を、筆者らしいユーモアで讃えるニュースエッセイ。いいね35件。',
+   pts:['はま寿司が全国594店舗にAED設置——外食チェーンが命のインフラになる瞬間','「まぐろでもなく、サーモンでもなく、命である。ネタが違う」——小野塚節炸裂','「はまのおいしさそのままに、はまい！そして、もしものときも安心だね」——川口春奈さんへの妄想CMも','子どもも高齢者も部活帰りの中学生もいる回転レーンの裏に「もしもの時は任せてください」がある','「皿の値段よりずっと重い」——外食チェーンが社会インフラになる意義を問う'],
+   url:'https://note.com/happy_ferret214/n/n43ec2380025b'},
+  {num:'N07',title:'日本の当たり前、世界の遠い夢——祈るしかない40分と、救える数分の違い',date:'2025年10月',ba:'bw',bl:'ニュース',
+   what:'ベトナムのIT大手FPTとハノイ医科大学病院が国内初めて村の診療所にAEDを設置するニュースを機に、日本のAED「当たり前」と世界の「命の格差」を比較した記事。いいね35件。',
+   pts:['ベトナムではCPR知識を持つ人がわずか8.7%——村の診療所にAEDなく、救急車が来るまで40分','年間20万人が心臓病で亡くなる国で、孫は祖母が倒れても祈るしかない','日本の駅・体育館・ショッピングモールに当たり前にあるAEDは、ベトナムの村人には「遠い夢」','AEDの普及は機器の設置だけで終わらない——「使い方を知る人」を増やすことが不可欠','日本の「当たり前」を世界の「希望」に——あなたの知識が世界のどこかの命のバトンになる'],
+   url:'https://note.com/happy_ferret214/n/nfc5a781003d1'},
+],
+essay:[
+  {num:'011',title:'ドラマ「刑事、ふりだしに戻る」に置かれた、広告のふりをしたAED',date:'2025年4月',ba:'be',bl:'エッセイ',
+   what:'テレビ東京ドラマのロケ地・山梨県庁ロビーに映り込んだデジタルサイネージ型AED。「広告収入でAED維持費を賄う」新ビジネスモデルを考察。',
+   pts:['山梨県庁ロビーシーンに赤いフレームのデジタルサイネージ型AEDが映り込み','大型ディスプレイ一体型のAED収納ケース。画面にAED使い方動画や広告を表示可能','AED導入コストは機器代だけで数十万円。年間リース・保守費用も重い','広告主から収入を得てAED維持費を相殺する「広告収入モデル」の可能性','「目立たない脇役だが、いざとなれば主役になる」——AEDの本質'],
+   url:'https://note.com/happy_ferret214/n/n53e25e5fffe0'},
+  {num:'012',title:'放課後カルテ第2話を学校教材として使用してもらいたいと思った話',date:'2024年10月',ba:'be',bl:'エッセイ',
+   what:'日テレドラマ「放課後カルテ」第2話に登場するAED救命シーン——約10分のワンカット長回しで描かれたリアルな心肺蘇生——を観て「これは学校教材にすべき」と感じた筆者がその理由を語るエッセイ。',
+   pts:['小学生・啓がひとりで高齢者に心肺蘇生を行う約10分のワンカット長回しシーンが圧倒的リアリティ','「AEDの音に合わせて頑張れ」と電話口の牧野（松下洸平）が励ます場面で息を飲む','意識確認→人員確保→119番通報→呼吸確認→AED準備と使用の流れが一つひとつ具体的に描かれる','手順を覚えることより「命と向き合う者の気持ちの変化」を描いた点が秀逸','ただの講習ではわからない「焦り」や「恐怖」をリアルに表現した作品は今までなかった'],
+   url:'https://note.com/happy_ferret214/n/na9a849019339'},
+  {num:'013',title:'AEDの読み物なんて誰も読まないと思ってた僕が、AEDの小説まで書き始めた話',date:'2024年10月',ba:'be',bl:'エッセイ',
+   what:'岸田奈美さんとの出会いをきっかけにAEDエッセイを書き始め、さらに小説まで書くことになった経緯を語る、活動原点エッセイ。',
+   pts:['「AEDの読み物なんて誰が読むんだよ」と思っていた頃から始まる','岸田奈美さん（「家族だから愛したんじゃなく〜」著者）に背中を押された','「書くことが誰かの命につながるかもしれない」と気づいて何かが変わった','「AEDの小説なんて」と否定する自分と妄想岸田奈美さんが応援する自分の葛藤','結局「次この紙を拾ったあなたが命を救います」という物語が生まれた'],
+   url:'https://note.com/happy_ferret214/n/n5ccfb234de33'},
+  {num:'E04',title:'AED使えますかに対して「いいえ」と答えたはずの僕がなぜかさらにハードな胸骨圧迫をすることになった話',date:'2025年3月',ba:'be',bl:'エッセイ',
+   what:'救命講習あるある「あなたAED使えますか？」という問いかけがなぜ現場で逆効果なのかを、自身の体験をもとにユーモラスに解説。AEDが簡単になった今、胸骨圧迫のほうがハードルが高いという逆転現象を鋭く指摘。いいね72件。',
+   pts:['「いいえ」と正直に答えたら「では胸骨圧迫を変わってください！」——AEDより胸骨圧迫の方がハードじゃないか','講習ではよくあるアドリブ劇場が「AEDって難しいもの」という誤解を強化している','講習あるある第1位：「あなたAED使えますか？」が現場で出ること——そんなやりとりの時間はない','最新のAEDは電源を入れればガイダンスが全部教えてくれる。「覚えて使う」時代はもう終わった','シンプルな一歩が命を救う——「質問より行動！」を徹底する講習へのシンプル革命を提案'],
+   url:'https://note.com/happy_ferret214/n/n54a7bcc2178c'},
+  {num:'E05',title:'初夢を見たいだけなのに、条件が多すぎる — 新春AEDエッセイ',date:'2026年1月',ba:'be',bl:'エッセイ',
+   what:'一富士二鷹三なすびの延長上に「七AED」を置くユーモラスな新春エッセイ。日常にAEDへの意識を忍び込ませる小野塚流文体の典型。',
+   pts:['「七AEDの夢」——夢の中で完璧な位置に設置されているAEDを見たい','初夢の条件「1月2日に見た夢が初夢」説を都合よく使うユーモア','日常のあらゆる場面にAEDへの意識を忍び込ませる小野塚流文体の典型'],
+   url:'https://note.com/happy_ferret214/n/n118ce40e9815'},
+  {num:'E06',title:'今年のコナン映画にもAEDが映ってたよ——「犯人はお前だ（AED）」',date:'2026年4月',ba:'be',bl:'エッセイ',
+   what:'名探偵コナン「ハイウェイの堕天使」を映画館で観ながら、神奈川県警のシーンの背景に映ったAEDを発見。去年は国立天文台野辺山宇宙電波観測所のAEDも見つけていた——コナン映画でAEDを探すのが密かな楽しみになっている筆者の微笑ましいエッセイ。いいね32件。',
+   pts:['映画終盤、神奈川県警のシーンの背景に見覚えのある箱——「お前だ！（AED）」と心の中で推理','去年は国立天文台野辺山宇宙電波観測所の巨大パラボラの横にさりげなく置かれたAEDを発見','来年（30作目）の舞台は新一が蘭に告白したあの場所——「AEDはたぶん映らないな」と悟る','コナンファンは恋の行方に悟り、筆者はAEDの映り込みに悟る——静かなすれ違い','実在の場所が出てくるとAEDを探してしまう——これが小野塚健一郎の映画の楽しみ方'],
+   url:'https://note.com/happy_ferret214/n/nc0ab26ae6514'},
+  {num:'E07',title:'どらえもんにAEDが出た日',date:'2026年3月',ba:'be',bl:'エッセイ',
+   what:'ドラえもんの「おためし交番セット」の回、交番の中にAEDが描かれていた。四次元ポケットのある世界で現実のAEDが静かに混ざっている——この違和感から「AEDが日常インフラになった証拠」を読み解くエッセイ。いいね24件。',
+   pts:['ジャイアン警部が立つ交番の中に、ちゃんとAEDが描かれていた','ドラえもんの世界にあるのは未来の超道具だけじゃない——現実のAEDがそこにある','「AEDは、もうドラえもんの町に置いてあっても違和感のない道具になった」という発見','未来の道具より、今この街に本当に置いてある道具のほうが、あの世界に静かに混ざっている','その箱が必要になる瞬間、そこにいる誰かがヒーローになる——のび太かジャイアンか、あるいは僕たちか'],
+   url:'https://note.com/happy_ferret214/n/ne03097c252d9'},
+  {num:'E08',title:'ドキュメント　はじめてAEDを使った日',date:'2025年11月',ba:'be',bl:'エッセイ',
+   what:'2001年、プール監視員として働いていた筆者が経験した初めての心停止対応。AEDを結局使えなかった日。訓練と現場の圧倒的なギャップ、パニックするスタッフ、それでも続けた胸骨圧迫——すべてが今の活動の原点。いいね50件。',
+   pts:['2001年夏、プールで遊泳者が突然水中で動きを止めた——心停止の可能性、胸骨圧迫を開始','AEDを取りに走ったスタッフは蒼白、声は上ずり「…できませんっ！」と泣きながら首を振った','訓練のシミュレーションとは何一つも違っていた。現場はパニックと恐怖の連鎖だった','傷病者が小さく咳をした——呼吸が戻った。AEDは一度も使えなかった','「救命とは技術ではなく、極限の心理戦だ」——この日の後悔が今の普及活動の原動力になった'],
+   url:'https://note.com/happy_ferret214/n/ncbefddb2d773'},
+],
+novel:[
+  {num:'014',title:'AEDっていうんだって①〜 — 2004年・一通の手紙が日本を変えた（連載中）',date:'2024年〜連載中',ba:'bn',bl:'小説',
+   what:'2004年7月のAED一般開放の裏にある少年と少女の物語。「AEDを、使わせてください。お医者さんじゃないぼくにも」——一通の手紙が医療制度を変えた歴史的小説。',
+   pts:['冬の雪道で少女が口にした「AEDっていうんだって」という言葉が起点','少年が書いた一通の手紙——「一般市民にもAEDを使わせてください」','2004年7月、この手紙が届いた先で、ついに法律・制度が変わった','誰にも知られなかったふたりの物語と日本の医療制度変革を静かに描く','AEDが「医療従事者専用」から「市民のもの」になった歴史的瞬間のドキュメント的小説'],
+   url:'https://note.com/happy_ferret214/m/mcc39bf145e1e'},
+  {num:'015',title:'小説「AEDクイズ」① — 部室にAEDクイズ研究会？',date:'2025年5月',ba:'bn',bl:'小説',
+   what:'AEDクイズ研究会がひっそり部室を構えるところから始まる第1話。クイズ研究会の存在を知らず孤独に活動する主人公・佐伯の日常を描く。',
+   pts:['野球部の物置を間借りして活動する「AEDクイズ研究会」','全国高校生クイズ常連の「クイズ研究会」とは全くの別物','AEDにちなんだご当地クイズを作る孤独な活動がスタート','「AEDを普及させるためには"知っている"という記憶を増やすしかない」という信念','広瀬・大林・あかりという個性豊かなメンバーとの出会いが始まる'],
+   url:'https://note.com/happy_ferret214/m/md242a216c723'},
+  {num:'016',title:'小説「AEDクイズ」②③ — クイズ研究会の影、宣戦布告',date:'2025年6月',ba:'bn',bl:'小説',
+   what:'全国大会常連の強豪・クイズ研究会のエース鵜沢が「部室を明け渡せ」と宣告する第2・3話。対決の構図が固まる。',
+   pts:['「全国レベルの僕らに同じ部室を使わせるなど馬鹿げている」——鵜沢の宣言','5対5の早押し勝負、ジャンルはAEDにちなんだご当地クイズ','野球部の広瀬が「負けたら野球部の名折れだからな」と予想外に参戦','いつものAEDクイズメンバー＋広瀬で5人チームが完成','部室の「共用」問題が正式な対決へ発展'],
+   url:'https://note.com/happy_ferret214/m/md242a216c723'},
+  {num:'017',title:'小説「AEDクイズ」④⑤ — 対決と完結「知識でつながった輪」',date:'2025年7月',ba:'bn',bl:'小説',
+   what:'早押しクイズ対決の本番と結末を描く第4・5話・完結編。AEDにちなんだご当地クイズを通じてAEDの設置情報が自然に頭に入る。',
+   pts:['第1問・河内長野市の日本一は「爪楊枝」。天才クイズプレイヤー雉崎が「舟皿」と即答して動揺','第2問・日本一平均年齢が若い愛知県の街は「長久手市」','最終問題・有田市発祥の「渦巻き型蚊取り線香」を鵜沢が完璧回答','結末は「部室共用」——広瀬が少し寂しそうにする温かい余韻','「知識でつながった輪が、今——確かに、ひとつになった気がした」で締めくくる'],
+   url:'https://note.com/happy_ferret214/n/n1ca95b4ae065'},
+  {num:'018',title:'小説「AED論争」— 連載中',date:'連載中',ba:'bn',bl:'小説',
+   what:'元救急救命士・佐藤健一がAED講習会を始めたがSNS投稿をきっかけに炎上の渦に巻き込まれるソーシャルサスペンス。',
+   pts:['主人公は救えなかった命の痛みを胸に抱えて講習会活動を始めた元救命士','正しいことをしているはずなのに「炎上」する現代SNSの構造的問題を描く','「正義・誤解・沈黙・暴走」——命を守ろうとする行為が怒りを買う理不尽','「それでも彼は立ち止まらない。ただ、命のために」というテーマ','現代的なAED普及活動の困難さをフィクションで問う意欲作'],
+   url:'https://note.com/happy_ferret214/m/m1638cacdaabc'},
+  {num:'019',title:'短編小説「命の紙シリーズ」— 連載中',date:'連載中',ba:'bn',bl:'小説',
+   what:'「次この紙を拾ったあなたが命を救います」と書かれた紙が主人公に届き、AEDが必要な場面に遭遇する——命の連鎖を描く短編集。',
+   pts:['フリージャーナリストを主人公に、謎の封筒から始まるミステリー仕立て','「送り主不明の手紙」「真実を追い求めるなら次はここに来い」という謎の導入','一枚の紙が時間と人をつなぎ、AEDを使う勇気を与えるという構造','シリーズを通して命の尊さ・人間の絆・運命の不思議さを描く','岸田奈美さんの公募「ほぼ日テーマ：紙」で誕生したショートショートが原点'],
+   url:'https://note.com/happy_ferret214/m/ma7bae5cf4863'},
+  {num:'020',title:'『その手の意味を、僕は知っていた』— 手話×AED短編小説',date:'2025年5月',ba:'bn',bl:'小説',
+   what:'大学の講義中に教授が心停止。耳の聞こえないユウキと、ノートテイカーの芽衣が手話でつながりAEDで命を救う——note創作大賞2025応募作。いいね113件。手話でのAEDの表現方法も実際に解説。',
+   pts:['耳の聞こえない学生ユウキのために毎回ノートテイクをしていた芽衣が、教授の心停止を発見','芽衣がユウキへ初めて手話で話しかけた言葉が「AED」——両手でハート型を作り、稲妻のように手を振り下ろす手話','ユウキが廊下のAEDを取りに走り、芽衣が胸骨圧迫。手話「交代して」で役割を引き継ぐ','AEDはユウキには聞こえないが、芽衣が画面を指さすことで連携——視覚だけで命の連携が成立','「ひとつの手の形が命を救った」——言葉ではなく心で通じ合う静かで真っ直ぐな物語'],
+   url:'https://note.com/happy_ferret214/n/n979a3689add8'},
+],
+comic:[
+  {num:'C03',title:'AED漫才 byミルクボーイ風',date:'2025年1月',ba:'bc',bl:'漫才',
+   what:'「うちのオカンが人助けで使うものの名前を忘れた」——ミルクボーイの「コーンフレーク」構文でAEDの特徴を次々ツッコむ漫才台本。「電気代かかる？」「命令口調でイヤ？」「ホットプレートちゃうか？」と次々に否定しながらAEDの正しい知識を伝える。いいね23件。',
+   pts:['「赤くて四角くてロボットみたいにピカピカ光る」→「AEDやないかい！」の連続ツッコミ構造','「ショックは不要ですということがある」→電気ショック不要な心停止もあるという重要知識を笑いで伝える','「蓋を開けたら警報が鳴って怒られそう」→盗難防止と周囲へのお知らせであり怒られる心配ゼロ','「ドンドン鳴った」→胸骨圧迫にあわせるリズム音という説明','オトンが「ホットプレートちゃうか？」→「ホットプレートで命救われへんわ！」で大オチ'],
+   url:'https://note.com/happy_ferret214/n/n919320b9121e'},
+  {num:'C04',title:'AED漫才 byウェストランド風',date:'2025年1月',ba:'bc',bl:'漫才',
+   what:'ウェストランドの「あるなしクイズ」スタイルでAED知識を伝える漫才台本。「AEDにはあるけどテレビリモコンにはないもの」など3問を出題し、最後にオチで「AEDは心臓を動かすのではなく止める機械」という核心知識を伝える。いいね57件。',
+   pts:['「AEDにあるけどテレビリモコンにない」「AEDにあるけど電子レンジにない」「AEDにあるけど消火器にない」の3問構成','ボケが「人命を救う使命感！」「音声での優しさ！」「使い方を教えてくれる親切心！」と毎回外し続ける','正解は「電気で心臓を動かす力」→ボケが「AEDは心臓を動かすんじゃなくて止めるものだからブー！」と逆転','AEDは不規則に震える心臓を一度リセットして本来のリズムに戻す——「動かす」ではなく「止める」が正確','おまけ：コンビニ・駅のAED設置情報クイズで「全部AED！」——設置場所情報もしっかり盛り込む'],
+   url:'https://note.com/happy_ferret214/n/nc11e404b1e0c'},
+  {num:'C06',title:'AED漫才 byサンドウィッチマン風',date:'2025年3月',ba:'bc',bl:'漫才',
+   what:'コンビニでAEDステッカーを見つけて入店するところから始まるサンドウィッチマン風漫才。「ちょっと何言ってるかわかりません」のツッコミとともにAEDの場所・使い方・貸出ルールを伝える。いいね59件。',
+   pts:['「LDL？コレステロール値心配ですね」「ATMじゃねえかよ！AEDだよ！」——定番の言い間違いボケ','「AEDでおにぎり温めてますよ」「電子レンジじゃねえんだよ！」——大オチ。バッテリー切れで本来の用途で使えなくなる','コンビニAED貸出ルール：緊急時は従業員に声掛けを。ただし従業員が現場に同行したり操作説明はできない','「AEDは反応が無く普段通りの呼吸が無い人にしか使えないからな」——ツッコミが正確な知識を伝える','完璧でなくてもまず動くこと——設置場所を知っているだけで緊急時の行動がスムーズになる'],
+   url:'https://note.com/happy_ferret214/n/nb677fb1431ba'},
+  {num:'C05',title:'AED漫才 byナイツ風',date:'2025年2月',ba:'bc',bl:'漫才',
+   what:'ナイツの「ヤホーで調べました」スタイルでAEDを学ぶ漫才台本。JOJOとDIOをこじつけながら除細動器の正式名称と使い方を笑いながら学べる。',
+   pts:['ボケが「ヤホーで調べた」AEDを「JOJOサイドの敵・DIO」と言い間違え続ける','DIO→Defibrillatorという強引なこじつけで正式名称も覚えられる','「ガイダンスに従えッ！」と念じながら心拍蘇生——ジョジョ立ちで説明','最終的に「AEDはガイダンスに従うのがポイント」という正確な情報で終わる','笑いながら自然にAEDの使い方が頭に入る設計'],
+   url:'https://note.com/happy_ferret214/n/n797aa7e419ad'},
+  {num:'022',title:'AED漫才 byタカアンドトシ風',date:'2025年5月',ba:'bc',bl:'漫才',
+   what:'「欧米か！」のタカトシ風ツッコミでAEDの国際的な呼び名を学ぶ漫才台本。英語・フランス語・ポルトガル語でのAEDの呼び方まで解説。',
+   pts:['海外でAEDを探すときは「Defibrillator」または「Defib」を使う','フランス語ではDAE（Défibrillateur Automatisé Externe）','ポルトガル語ではDEA（Desfibrilador Externo Automático）。ブラジル・アフリカでも使用','CPR＝Cardiopulmonary Resuscitation（心肺蘇生法）','バイリンガル対応AEDがあれば英語ガイダンスが流れ外国人対応も可能'],
+   url:'https://note.com/happy_ferret214/n/nc89f97ada63c'},
+],
+poem:[
+  {num:'P01',title:'ポエム「命の灯台」',date:'2025年10月',ba:'bp',bl:'詩・ポエム',
+   what:'心停止の瞬間から救命までを詩的な言葉で描く。AEDがある世界とない世界の差を表現。救命への行動動機として刻み込まれることを願い書かれた。',
+   pts:['「七から十パーセント、刻一刻と生きる確率は冷たい数字に変わる」——1分ごとの救命率低下を詩で','「ただ通報するだけの道を選んでいたなら、50.3パーセントの命が消えていた」','AEDがある場合の救命率50.3%という統計データを詩に織り込む','「救いの箱がそこに在ったなら」——AEDの存在が持つ意味を問いかける詩','AEDは「絶望の闇に沈みゆく命を岸辺へ導く希望の光」と表現'],
+   url:'https://note.com/happy_ferret214/n/ndc8fd66b6138'},
+  {num:'P02',title:'ポエム「命脈」— 会議か、命か、その刹那の判断',date:'2025年9月',ba:'bp',bl:'詩・ポエム',
+   what:'駅のホームで人が倒れた。AEDの場所も使い方も知っている。でも大事な会議がある——普通の人が「会議か、命か」という刹那の判断を迫られる瞬間を詩で描く。',
+   pts:['「会社のみんなに迷惑がかかる。評価が下がるかもしれない」——社会的自分と人間としての自分の葛藤','「上司の顔、同僚の顔、そして倒れた女性の顔。どれが一番大切なんだろう」','「足は重いけれど、心は軽かった。私は英雄じゃない。ただ行動を選んだ人間だ」','行動することを選んだ人も、できなかった人も、どちらも普通の人間だという結末','AEDの知識がある・なしではなく「その場で動けるか」を問いかける詩'],
+   url:'https://note.com/happy_ferret214/n/nbdd33e6f9667'},
+  {num:'P03',title:'AEDポエム『春雷』— 桜の木の下での救命',date:'2026年3月',ba:'bp',bl:'詩・ポエム',
+   what:'花びらが舞う春の昼、誰かが倒れる。震える手でパッドを当て、電気一閃、心臓が跳ね、目を開けた——桜の季節の救命を詩情豊かに描く短編詩。',
+   pts:['「胸を打つのは風だけじゃない　赤いケースの中に命がある」','「つないでください」と機械の声　震える手でパッドを当てる','桜はただ降り注いでいる——美しくも無情にも平等に——それでも人は見知らぬ誰かに掌を重ねる','「電気一閃、心臓が跳ねる　目を開けたあなたの顔に」','「今年の桜はひとつ余分に咲いている」——救命が成功した春を詩で表現'],
+   url:'https://note.com/happy_ferret214/n/n16e09770c8e1'},
+  {num:'P04',title:'AEDポエム「万能じゃない、その先で」',date:'2026年3月',ba:'bp',bl:'詩・ポエム',
+   what:'AEDは万能ではない——「電気ショックは不要です」という静かな機械の声の前で、それでも胸を押し続ける人間を描く詩。AEDが効かない心停止という現実と、それでも動く人間の意志を真正面から描いた作品。',
+   pts:['「見つけた箱を震える手で開ける　これで助かると　どこかで思いながら」','AEDは乱れた心臓（心室細動）には有効だが、静かに止まりきった心臓には何も起こらない','「電気ショックは不要です」——その声はあまりにも静かで正しく、希望だけが取り残される','「機械はもう、何も言わない。それでもその沈黙の先を引き受けるのが人間の役目」','「次の一拍は、機械じゃなくて、その手の中にある」——胸骨圧迫を続ける人間への賛歌'],
+   url:'https://note.com/happy_ferret214/n/n9b2a35c502d8'},
+  {num:'P05',title:'AEDポエム「街に灯る箱」',date:'2026年3月',ba:'bp',bl:'詩・ポエム',
+   what:'街角にひっそりと置かれたAEDの箱——設置されていても見えない場所にある問題、点検されず沈黙する機械の悲しさ、それでも少しずつ光を繋ごうとする人々を詩で描く。AED普及活動の全体像を詩にした集大成的作品。',
+   pts:['「だれも気に留めない場所に、だれかの未来のための装置が、静かに立っている」','街にはあるのに手の届く場所にはない——建物の奥、鍵の向こう、休日の学校の中','いざ蓋を開けた瞬間、沈黙する装置——勇気を出した人の手の中で何も語らない箱','箱を外へ出す人、矢印を増やす人、子どもたちに「押していいんだ」と教える人——光は突然生まれない','「その中には、まだ会っていない誰かの未来が、静かに待っている」'],
+   url:'https://note.com/happy_ferret214/n/n427b54701e22'},
+  {num:'024',title:'ポエム「命脈」— 会議か、命か、その刹那の判断',date:'2025年9月',ba:'bp',bl:'詩・ポエム',
+   what:'駅のホームで人が倒れた。AEDの場所も使い方も知っている。でも大事な会議がある——普通の人が「会議か、命か」という刹那の判断を迫られる瞬間を詩で描く。',
+   pts:['「会社のみんなに迷惑がかかる。評価が下がるかもしれない」——社会的自分と人間としての自分の葛藤','「上司の顔、同僚の顔、そして倒れた女性の顔。どれが一番大切なんだろう」','「足は重いけれど、心は軽かった。私は英雄じゃない。ただ行動を選んだ人間だ」','行動することを選んだ人も、できなかった人も、どちらも普通の人間だという結末','AEDの知識がある・なしではなく「その場で動けるか」を問いかける詩'],
+   url:'https://note.com/happy_ferret214/n/nbdd33e6f9667'},
+  {num:'025',title:'AEDポエム「春雷」— 桜の木の下での救命',date:'2026年3月',ba:'bp',bl:'詩・ポエム',
+   what:'花びらが舞う春の昼、誰かが倒れる。震える手でパッドを当て、電気一閃、心臓が跳ね目を開けた——桜の季節の救命を詩情豊かに描く短編詩。',
+   pts:['「胸を打つのは風だけじゃない　赤いケースの中に命がある」','「つないでください」と機械の声　震える手でパッドを当てる','桜はただ降り注いでいる——美しくも無情にも平等に——それでも人は見知らぬ誰かに掌を重ねる','「電気一閃、心臓が跳ねる　目を開けたあなたの顔に」','「今年の桜はひとつ余分に咲いている」——救命が成功した春を詩で表現'],
+   url:'https://note.com/happy_ferret214/n/n16e09770c8e1'},
+  {num:'026',title:'AEDポエム「万能じゃない、その先で」',date:'2026年3月',ba:'bp',bl:'詩・ポエム',
+   what:'AEDは万能ではない——「電気ショックは不要です」という静かな機械の声の前で、それでも胸を押し続ける人間を描く詩。AEDが効かない心停止という現実と、それでも動く人間の意志を真正面から描いた作品。',
+   pts:['「見つけた箱を震える手で開ける　これで助かると　どこかで思いながら」','AEDは乱れた心臓には有効だが、静かに止まりきった心臓には何も起こらない','「電気ショックは不要です」——その声はあまりにも静かで正しく、希望だけが取り残される','「機械はもう、何も言わない。それでもその沈黙の先を引き受けるのが人間の役目」','「次の一拍は、機械じゃなくて、その手の中にある」——胸骨圧迫を続ける人間への賛歌'],
+   url:'https://note.com/happy_ferret214/n/n9b2a35c502d8'},
+  {num:'027',title:'AEDポエム「街に灯る箱」',date:'2026年3月',ba:'bp',bl:'詩・ポエム',
+   what:'街角にひっそりと置かれたAEDの箱——見えない場所にある問題、点検されず沈黙する機械の悲しさ、それでも少しずつ光を繋ごうとする人々を詩で描くAED普及活動の集大成的作品。',
+   pts:['「だれも気に留めない場所に、だれかの未来のための装置が、静かに立っている」','街にはあるのに手の届く場所にはない——建物の奥、鍵の向こう、休日の学校の中','いざ蓋を開けた瞬間、沈黙する装置——勇気を出した人の手の中で何も語らない箱','「箱を外へ出す人。矢印を増やす人。子どもたちに押していいんだと教える人」','「その中には、まだ会っていない誰かの未来が、静かに待っている」'],
+   url:'https://note.com/happy_ferret214/n/n427b54701e22'},
+]
+};
+const LMAGS=[
+  {icon:'💙',bg:'#EEEDFE',tc:'#3C3489',lab:'小説シリーズ',title:'AEDっていうんだって',desc:'2004年のAED一般開放の裏にある少年と少女の物語。一通の手紙が日本を変えた歴史的小説。連載中。',url:'https://note.com/happy_ferret214/m/mcc39bf145e1e'},
+  {icon:'📖',bg:'#EEEDFE',tc:'#3C3489',lab:'小説シリーズ',title:'小説「AEDクイズ」（全5話・完結）',desc:'AEDクイズ研究会とクイズ研究会の部室争い。ご当地AEDクイズで学ぶ高校生青春小説。',url:'https://note.com/happy_ferret214/m/md242a216c723'},
+  {icon:'⚖️',bg:'#EEEDFE',tc:'#3C3489',lab:'小説シリーズ',title:'小説「AED論争」',desc:'元救急救命士がAED講習を始め、SNS炎上に巻き込まれるソーシャルサスペンス。連載中。',url:'https://note.com/happy_ferret214/m/m1638cacdaabc'},
+  {icon:'📄',bg:'#EEEDFE',tc:'#3C3489',lab:'短編小説シリーズ',title:'短編小説 命の紙シリーズ',desc:'「次この紙を拾ったあなたが命を救います」——一枚の紙がつなぐ命の短編集。連載中。',url:'https://note.com/happy_ferret214/m/ma7bae5cf4863'},
+  {icon:'🎤',bg:'#FAEEDA',tc:'#633806',lab:'漫才シリーズ',title:'漫才×AEDシリーズ',desc:'堅苦しくなりがちな救命知識を笑いで届ける。ナイツ風・タカトシ風など人気芸人スタイルの漫才台本集。',url:'https://note.com/happy_ferret214/m/mb1ddd015f641'},
+  {icon:'✍️',bg:'#E1F5EE',tc:'#085041',lab:'エッセイ集',title:'AEDエッセイ集',desc:'スポーツ・ドラマ・日常・医療……あらゆる角度からAEDを切り取るエッセイ集。',url:'https://note.com/happy_ferret214/m/m3f4e63586188'},
+  {icon:'🗺️',bg:'#EAF3DE',tc:'#27500A',lab:'設置場所情報',title:'AED設置場所・データ情報',desc:'全国AEDマップ・コンビニ設置一覧・JR駅別情報。随時更新の実用データベース。',url:'https://note.com/happy_ferret214/m/m98709cbb3a41'},
+];
+const LTITLES={all:'すべてのコンテンツ',info:'AED基礎知識',map:'設置場所情報',news:'ニュース・時事',essay:'エッセイ',novel:'小説・創作',comic:'漫才・コント',poem:'詩・ポエム',game:'ゲーム',mag:'マガジン一覧（シリーズ）7冊'};
+const LSECLABS={info:'💡 AED基礎知識',map:'🗺️ 設置場所情報',news:'📰 ニュース・時事',essay:'✍️ エッセイ',novel:'📖 小説・創作',comic:'🎤 漫才・コント',poem:'🌿 詩・ポエム'};
+const LCATS=['info','map','news','essay','novel','comic','poem'];
+let lcur='all',lopens={};
+function lnav(c,el){lcur=c;document.querySelectorAll('.lni').forEach(n=>n.classList.remove('on'));el.classList.add('on');document.getElementById('ltitle').textContent=LTITLES[c]||'すべて';lrender();}
+function ltog(id){lopens[id]=!lopens[id];const bd=document.getElementById('lbd-'+id),ar=document.getElementById('lar-'+id),bt=document.getElementById('lbt-'+id);if(bd)bd.classList.toggle('op',!!lopens[id]);if(ar)ar.classList.toggle('op',!!lopens[id]);if(bt)bt.textContent=lopens[id]?'閉じる':'詳細を読む';}
+function lallItems(){return LCATS.flatMap(c=>LDATA[c]||[]);}
+function lrender(){
+  const q=(document.getElementById('lq').value||'').toLowerCase();
+  const area=document.getElementById('larea');
+  const ai=lallItems();
+  ['all',...LCATS].forEach(c=>{const el=document.getElementById('lnc-'+c);if(!el)return;const items=c==='all'?ai:(LDATA[c]||[]);el.textContent=q?items.filter(i=>(i.title+i.what+(i.pts||[]).join('')).toLowerCase().includes(q)).length:items.length;});
+  if(lcur==='mag'){
+    let h='<div class="sec-h">📚 マガジン（シリーズ）— 7冊</div><div class="mag-grid">';
+    LMAGS.forEach(m=>{h+=`<div class="mag-card"><div class="mag-icon" style="background:${m.bg}">${m.icon}</div><div class="mag-body"><div class="mag-cat" style="color:${m.tc}">${m.lab}</div><div class="mag-title">${m.title}</div><div class="mag-desc">${m.desc}</div><a class="mag-link" href="${m.url}" target="_blank">マガジンを開く →</a></div></div>`;});
+    h+='</div>';area.innerHTML=h;return;
+  }
+  if(lcur==='game'){
+    const games=[
+      {icon:'🃏',title:'AED神経衰弱',date:'2025年10月',
+       desc:'AEDは1種類じゃない——メーカーによって色も形も違う。日本光電のオレンジ、フクダ電子の白、フィリップスの黄色……そのAEDの多様なデザインをカードで学ぶ神経衰弱ゲーム。コンピュータ対戦（イージー・ノーマル・ハード）と2人対戦に対応。',
+       play:'https://zizzo0207080109100216-beep.github.io',note:'https://note.com/happy_ferret214/n/n3e08f57569ee'},
+      {icon:'🟥',title:'AEDぷよぷよ風ゲーム',date:'2025年11月',
+       desc:'「命を救うAEDをもっと身近に、もっと可愛く、もっと連鎖させたい！」という熱い想いで生まれたゲーム。同じ色のAEDを4つ以上つなげて大連鎖！楽しく連鎖しながらAEDの存在をアタマに焼き付ける。',
+       play:'https://zizzo0207080109100216-beep.github.io/puyopuyo12/',note:'https://note.com/happy_ferret214/n/n7929cc252b3a'},
+      {icon:'🏥',title:'救命の審判｜心停止を判断せよ',date:'2026年1月',
+       desc:'「迷ったらAED」という思考停止に疑問を呈する判断力ゲーム。画面に出てくる状況に「AED」か「AEDじゃない」かを制限時間内に判断。間違えると泥に沈み、正解すると花吹雪が舞う。AEDが必要な条件「反応がない・普段通りの呼吸がない」を体で覚える。',
+       play:'https://zizzo0207080109100216-beep.github.io/AEDorNOTAED3/',note:'https://note.com/happy_ferret214/n/n6cc0f926b757'},
+      {icon:'🏘️',title:'救命の街 〜みんなのAED物語〜',date:'2026年2月',
+       desc:'「AED」と「救命」を主役にした街づくりシミュレーションゲーム。AEDが正しく配置された街を育てながら、救命の仕組みを自然に学べる。みんなの防災ガイド企画参加作品。',
+       play:'https://zizzo0207080109100216-beep.github.io/town4/',note:'https://note.com/happy_ferret214/n/n643b24a69d57'},
+      {icon:'⚔️',title:'異世界AED転生RPG「異世界救命記」（全コード公開）',date:'2025年12月',
+       desc:'幼馴染「さくら」が異世界でエリシア姫の心停止に遭遇し、プレイヤーにアドバイスを求めるチャットノベルRPG。胸骨圧迫の方法・AEDの使い方・多数傷病者対応まで、問答形式でAED知識を実践的に学べる。全ソースコードを無料公開。',
+       play:'https://zizzo0207080109100216-beep.github.io/chatnovel/',note:'https://note.com/happy_ferret214/n/nd4682b86359f'},
+      {icon:'🔮',title:'AED性格診断',date:'2026年4月',
+       desc:'あなたはどのタイプ？ AEDにちなんだ性格診断ゲーム。診断結果をシェアしながら、自然にAEDへの関心が広がる仕掛け。',
+       play:'https://zizzo0207080109100216-beep.github.io/diagnosis/',note:'https://note.com/happy_ferret214/n/ndd55011f0a4d'},
+      {icon:'⬜',title:'AEDオセロ',date:'2025年9月',
+       desc:'誰もが知るオセロゲームの石を「AED（丸型の青・四角型の赤）」に置き換えたブラウザゲーム。コンピュータ対戦あり。「普段じっと壁にかかっているAEDが、ゲームの中でパタパタと裏返っていく」——シンプルに笑えるし、AEDの存在を身近に感じるきっかけになる入門作品。',
+       play:'https://zizzo0207080109100216-beep.github.io/othello-/',note:'https://note.com/happy_ferret214/n/n9685e14abf67'},
+      {icon:'📖',title:'AEDノベルゲーム 命をつなぐ選択肢',date:'2025年8月',
+       desc:'突然、目の前で人が倒れた——あなたはどうする？ストーリー形式で119番通報・胸骨圧迫・AED使用の正しい手順を疑似体験できるノベルゲーム。正しい選択肢を選ぶと命が助かる。学校・防災訓練・AED啓発イベントでの活用にも最適。いいね102件。',
+       play:'https://zizzo0207080109100216-beep.github.io/AED-novel-game/',note:'https://note.com/happy_ferret214/n/n70d6403ff59f'},
+    ];
+    let h='<div class="sec-h">🎮 ブラウザゲーム — 全8作</div>';
+    games.forEach(g=>{
+      h+=`<div class="game-card" style="margin-bottom:10px"><div class="game-inner"><div class="game-ic">${g.icon}</div><div style="flex:1;min-width:0"><div class="game-title">${g.title}</div><div style="font-size:11px;color:var(--color-text-tertiary,#aaa);margin-bottom:4px">${g.date}</div><div class="game-desc">${g.desc}</div><div class="game-links"><a class="game-link" href="${g.play}" target="_blank">ゲームをプレイ →</a><a class="game-link" href="${g.note}" target="_blank">note記事を読む</a></div></div></div></div>`;
+    });
+    area.innerHTML=h;return;
+  }
+  const showCats=lcur==='all'?LCATS:[lcur];let h='',any=false;
+  showCats.forEach(c=>{
+    const items=(LDATA[c]||[]).filter(i=>!q||(i.title+i.what+(i.pts||[]).join('')).toLowerCase().includes(q));
+    if(!items.length)return;any=true;
+    if(lcur==='all')h+=`<div class="sec-h">${LSECLABS[c]||c}</div>`;
+    h+='<div class="cards-g">';
+    items.forEach(item=>{
+      const isOp=!!lopens[item.num];
+      h+=`<div class="lcard">
+        <div class="lcard-h"><span class="lcard-num">${item.num}</span><span class="lcard-title">${item.title}</span><span class="ba ${item.ba}">${item.bl}</span></div>
+        <button class="toggle-btn" onclick="ltog('${item.num}')"><span class="ar${isOp?' op':''}" id="ar-${item.num}">▶</span>&nbsp;<span id="bt-${item.num}">${isOp?'閉じる':'詳細を読む'}</span></button>
+        <div class="detail${isOp?' op':''}" id="bd-${item.num}">
+          <div class="detail-what">${item.what}</div>
+          <ul class="detail-pts">${item.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+          <div class="detail-foot"><span class="detailate">${item.date}</span><a class="note-link" href="${item.url}" target="_blank">noteで読む</a></div>
+        </div></div>`;
+    });
+    h+='</div>';
+  });
+  if(!any)h='<div class="lib-empty">該当するコンテンツが見つかりませんでした</div>';
+  area.innerHTML=h;
+}
+lrender();
+
+/* ── QUIZ ── */
+const QUIZ=[
+  {q:'AEDはどちらの機械でしょうか？',opts:['心臓を動かす機械','心臓を止める機械'],ans:1,expl:'正解は「止める機械」。心室細動（心臓がぴくぴく震える状態）に電気ショックを与えて一度リセットし、本来の規則正しいリズムに戻すのがAEDの役割です。「動かす」ではなく「止めて→正常化」がポイント。'},
+  {q:'倒れている人に反応がない時は？',opts:['呼吸の確認をする','すぐに胸骨圧迫','AEDを使う'],ans:0,expl:'まず呼吸の確認（10秒以内）が正解。「反応がない」「普段通りの呼吸がない」の両方を確認してから次のステップへ。「とりあえずAED」はNG。'},
+  {q:'呼吸しているかどうかわからない時は？',opts:['様子を見る','ためらわず胸骨圧迫を行う'],ans:1,expl:'「わからない」＝心停止の可能性あり、ためらわず胸骨圧迫を開始します。様子見は厳禁。1分遅れるごとに救命率が約10%低下します。'},
+  {q:'AED使用に際して正しい行動はどちら？意識が朦朧としている人を発見。',opts:['迷わずAEDを使った','AEDを使ってよいか同意を求めた'],ans:1,expl:'「意識が朦朧としている」＝意識がある状態。AEDは「反応がない」「普段通りの呼吸がない」人に使うものです。意識がある場合は使用前に必ず同意を求めます。'},
+  {q:'AEDを使ってはいけないのは次のうちの誰でしょうか？',opts:['心臓を押さえ唸ってる人','意識も呼吸もない人','妊婦さん','赤ちゃん'],ans:0,expl:'心臓を押さえ唸っている人は意識がある状態。AEDは意識・呼吸のない心停止の人に使います。妊婦さん・赤ちゃんにも使用できます（電極パッドの位置に注意）。'},
+  {q:'電極パッドを貼った後、うめき声や嫌がるしぐさが出てきた。どうする？',opts:['電極パッドははがす','電極パッドはそのままにして、状態の観察を行う','電極パッドはそのまま、コネクタを抜いて電源を切る'],ans:1,expl:'電極パッドはそのままで状態を観察。うめき声や嫌がるしぐさは「心拍が戻ってきた兆候」である可能性があります。パッドをはがす必要はなく、AEDが自動で再解析します。'},
+  {q:'AEDが日本で初めてテレビスタジオに常設されたきっかけの番組は？',opts:['笑点','開運！なんでも鑑定団'],ans:1,expl:'「開運！なんでも鑑定団」の収録中に鑑定士が心停止した事例がきっかけ。その後、テレビ局へのAED設置が一気に進みました。'},
+  {q:'2005年に銭湯で初めてAEDが設置された"大星湯"は東京の何区？',opts:['杉並区','新宿区','江東区'],ans:0,expl:'杉並区にある「大星湯」が2005年、銭湯として初めてAEDを設置。高齢者の多い銭湯でのリスクに対応したこの取り組みが、民間施設への普及を後押ししました。'},
+  {q:'世界で初めて非医療従事者が病院外でAEDを使用した施設は？',opts:['アメフトのスタジアム','ラルフローレンのショップ','カジノ'],ans:2,expl:'1999年、アメリカのカジノ施設の警備員が倒れた客にAEDを使用。これが病院外での非医療従事者による初の成功事例です。この事例がPAD（Public Access Defibrillation）普及の大きな契機になりました。'},
+  {q:'むろと廃校水族館では、古くなったAEDボックスがどう使われている？',opts:['スタンプラリーのチェックポイント','金魚の水槽','AEDの顔出し看板'],ans:1,expl:'高知県室戸市の「むろと廃校水族館」では古いAEDボックスを金魚の水槽として再利用。AEDボックスの耐久性と廃校水族館ならではの発想が生んだ話題の取り組みです。'},
+  {q:'AEDによる電気的除細動の適応となるのはどれか。2つ選べ。',opts:['心静止','心室細動','心室頻拍','洞性頻脈','房室ブロック'],ans:'1,2',expl:'AEDが適応となるのは「心室細動（VF）」と「無脈性心室頻拍（VT）」の2つ。心静止・洞性頻脈・房室ブロックにはAEDは効果なく「ショックは不要です」と案内されます。'},
+  {q:'AEDについて誤っているのはどれでしょうか？',opts:['医療従事者以外は使用できない','電極パッドは患者胸部の皮膚表面に装着する','介助者は通電時に患者から離れなければならない'],ans:0,expl:'「医療従事者以外は使用できない」が誤り。2004年7月から一般市民もAEDを使用できます。②③はどちらも正しい知識です。'},
+  {q:'倒れている人を見つけた時に最初に行うのはどれか。（一見して自発運動はみられない）',opts:['AEDを取りに行く','呼吸の有無を確認する','大声で他の人を呼ぶ','人工補助呼吸を行う','意識を確認する（反応の確認）'],ans:4,expl:'最初にすべきは「意識（反応）の確認」。肩を叩き「大丈夫ですか！」と呼びかけます。反応がなければ次に大声で助けを呼び、その後に呼吸確認→AED手配と進みます。'},
+];
+
+let answered={},score=0;
+function buildQuiz(){
+  const area=document.getElementById('quiz-area');
+  let h='';
+  QUIZ.forEach((q,i)=>{
+    const isMulti=typeof q.ans==='string';
+    h+=`<div class="qcard" id="qc-${i}">
+      <div class="qcard-num">Q${i+1}</div>
+      <div class="qcard-q">${q.q}</div>
+      <div class="qcard-opts">`;
+    q.opts.forEach((opt,j)=>{
+      h+=`<button class="qopt" id="qo-${i}-${j}" onclick="ans(${i},${j})">${opt}</button>`;
+    });
+    h+=`</div>
+      <div class="qexpl" id="qe-${i}">${q.expl}</div>
+    </div>`;
+  });
+  area.innerHTML=h;
+}
+function ans(qi,oi){
+  if(answered[qi]!==undefined)return;
+  answered[qi]=oi;
+  const q=QUIZ[qi];
+  const isMulti=typeof q.ans==='string';
+  const correct=isMulti?q.ans.split(',').map(Number):null;
+  let ok=isMulti?correct.includes(oi):(oi===q.ans);
+  if(ok)score++;
+  q.opts.forEach((_,j)=>{
+    const btn=document.getElementById('qo-'+qi+'-'+j);
+    if(isMulti){
+      if(correct.includes(j))btn.className='qopt show-ans';
+      else if(j===oi&&!correct.includes(j))btn.className='qopt wrong';
+    } else {
+      if(j===q.ans)btn.className='qopt correct';
+      else if(j===oi)btn.className='qopt wrong';
+    }
+  });
+  document.getElementById('qe-'+qi).classList.add('show');
+  if(Object.keys(answered).length===QUIZ.length)showScore();
+}
+function showScore(){
+  const s=document.getElementById('quiz-score');
+  s.style.display='block';
+  document.getElementById('score-txt').textContent=`${score} / ${QUIZ.length}`;
+  const pct=Math.round(score/QUIZ.length*100);
+  let c=pct>=80?'さすが！AED博士レベルです。':pct>=60?'なかなか！あと少しで完璧。':'惜しい！一緒にAEDを学び直しましょう。';
+  document.getElementById('score-comment').textContent=c;
+  s.scrollIntoView({behavior:'smooth',block:'center'});
+}
+buildQuiz();
+</script>
+</body>
+</html>
